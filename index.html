@@ -1,0 +1,1434 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>知税云账 · 澄川商贸财务系统（模拟）</title><style>*{box-sizing:border-box}body{margin:0;color:#20354f;background:#eff3f8;font:14px/1.55 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;--blue:#1365ce;--line:#dce4ed;--muted:#61748b;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{border:1px solid #cdd9e6;border-radius:5px;padding:7px 15px;background:white;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;line-height:1.4}button:hover{color:#0758bf;background:#edf5ff;border-color:#8fbcec}button:disabled{opacity:.5;pointer-events:none}.blue{background:var(--blue);color:#fff;border-color:var(--blue)}.blue:hover{background:#1256aa;color:white}.line{border-color:#a8c9f6;background:#f3f8ff;color:var(--blue)}.flat{padding:4px 6px;border:0;color:var(--blue);background:none}.danger{color:#c53535}.ic{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.stretch{flex:1}header,.bar,.row,.brand,nav button,#tabs,.head,.meta,.flex,.sig,.panelTitle,.tabbar,.foot,.actions{display:flex;align-items:center;gap:10px}header{height:60px;background:linear-gradient(105deg,#094baf,#1669d9 54%,#0e59bc);color:#fff;padding-right:20px;position:sticky;top:0;z-index:6;box-shadow:0 1px 5px #13254512}.brand{width:190px;padding-left:21px;font-size:21px;font-weight:700;letter-spacing:2px;gap:8px;border-right:1px solid #ffffff36}.brand svg{width:31px;height:31px}header button{border:0;color:#fff;background:transparent;padding:7px 9px}#company{font-size:16px;font-weight:600}header button:hover{background:#ffffff19;color:white}.env,#mode{background:#ffffff19;border:1px solid #ffffff40;padding:3px 9px;border-radius:5px;font-size:13px}#mode{padding:6px 11px}#autosave{color:#d7e9ff;font-size:13px}.frame{display:grid;grid-template-columns:190px minmax(0,1fr)}nav{height:calc(100vh - 60px);position:sticky;top:60px;overflow:auto;background:#132b49;color:#d6e1ef;padding:14px 10px}nav small{display:block;color:#8da6c5;font-size:12px;letter-spacing:1.5px;margin:20px 14px 7px}nav button{border:none;background:none;color:inherit;justify-content:start;width:100%;padding:11px 15px;gap:13px;border-radius:6px;font-size:15px;margin:2px 0}nav button:hover{background:#1e4067;color:#fff}nav button.active{color:white;background:#1566da;font-weight:600}.month{margin:0 5px;padding:9px 10px;border:1px solid #3b5271;border-radius:6px;color:white;display:flex;gap:10px;align-items:center}.month svg{color:#8ab7ed}
+main{min-width:0}#tabs{height:43px;background:white;border-bottom:1px solid var(--line);gap:0;padding-left:14px;overflow:auto}#tabs button,.tabbar button{height:100%;border:0;border-radius:0;border-bottom:3px solid transparent;color:var(--muted);padding:0 19px}#tabs .active,.tabbar .active{color:var(--blue);border-bottom-color:var(--blue);background:#f4f8ff;font-weight:600}#workspace{padding:18px 22px 35px;max-width:1760px;margin:auto}.head{justify-content:space-between;flex-wrap:wrap;margin:0 0 15px}h1{font-size:20px;display:inline-flex;align-items:center;gap:12px}h2{font-size:17px}h3{font-size:15px;margin:16px 0 8px}.actions,.bar,.meta,.foot,.row{flex-wrap:wrap}.actions{gap:8px}.panel{background:white;border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 4px #18345904;margin-bottom:14px;min-width:0}.pad{padding:20px 23px}.panelTitle{padding:14px 18px;border-bottom:1px solid var(--line);font-weight:600}.panelTitle svg{color:var(--blue)}.tag{font-size:13px;font-weight:400;line-height:1.5;background:#fff3dd;color:#995600;padding:3px 9px;border-radius:4px;white-space:nowrap}.ok{color:#067258;background:#ddf6ef}.muted,small{font-size:13px;color:var(--muted);font-weight:400}.hint{color:#456383;background:#f0f6ff;padding:11px 15px;border:1px solid #d6e7fb;border-radius:5px;line-height:1.8;margin:12px 0}.warn{color:#a5520c;background:#fff7e8;border-color:#f7dfb0}.note{border-left:3px solid var(--blue);padding:0 12px;margin:16px 0;font-size:15px}.paperTitle{text-align:center;font:700 26px/1.5 SimSun,serif;letter-spacing:6px;color:#1e3547;margin:2px 0 16px}.paperTitle span{border-bottom:4px double currentColor;padding:0 8px 4px 14px}
+input,select,textarea{background:white;padding:7px 10px;min-width:0;border-radius:4px;border:1px solid #c7d5e4;max-width:100%}input:focus,select:focus,textarea:focus{outline:2px solid #4186e5;outline-offset:-1px;background:#f7fbff}input:disabled,select:disabled{opacity:1;color:#33485b;background:#f5f8fb}input::placeholder{color:#91a1b4}select{max-width:100%}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th,td{padding:11px 14px;border:1px solid var(--line);font-weight:400}th{background:#f1f5fa;color:#465a72;font-weight:600}td{height:43px}tr:hover>td{background:#f6faff}td.num,.num{text-align:right;font-family:"Consolas","Microsoft YaHei",monospace;font-size:15px}tfoot td,.sum td{background:#eff6ff;color:#164779;font-weight:600}td input,td select{border:0;border-radius:0;width:100%;padding:9px 10px;background:transparent}.edit{background:#fffbed;padding:0;min-width:150px}.edit input{text-align:right;font-size:16px;color:#0757b8;font-family:Consolas,monospace}.compact td,.compact th{padding:8px 11px;height:37px}.tabbar{height:49px;overflow:auto;gap:0;border-bottom:1px solid var(--line)}.bar{padding:13px 16px}.foot{justify-content:space-between;margin-top:17px}.meta{justify-content:space-between;margin-bottom:12px}.meta input{padding:4px 6px}.sig{justify-content:space-between;color:#526277;margin-top:19px;flex-wrap:wrap}.journal{padding:22px 26px 18px;position:relative}.book{table-layout:fixed;min-width:830px;border:1.5px solid #789787}.book td,.book th{padding:0;height:47px;border-color:#92a89e}.book th{text-align:center;background:#f1f8f5;font-weight:500;color:#2c5044;height:54px}.book td input,.book td select{height:46px}.book td:first-child{text-align:center;color:#7e9389}.book .grid{display:grid;grid-template-columns:repeat(11,1fr);height:100%;text-align:center;align-items:center;font:18px/1.1 Consolas,monospace;color:#203652}.grid i{font-style:normal;height:100%;display:grid;place-items:center;border-left:1px solid #c4d8d3}.grid i:first-child{border:0}.grid i:nth-child(4),.grid i:nth-child(7){border-left:1px solid #80acc2}.grid i:nth-child(10){border-left:1px solid #ed9088}.book th .grid{font:12px/1 sans-serif;height:23px;border-top:1px solid #92a89e;margin-top:3px}.amount{position:relative}.amount input{position:absolute;inset:0;opacity:0;cursor:text;text-align:right;font:17px Consolas,monospace}.amount input:focus{opacity:1;background:#f0f7ff}.book .capital{padding-left:13px;font-weight:600;white-space:normal}.book .sum td{background:#f6faf7}.book tr:hover .erase{display:block}.erase{display:none;position:absolute;inset:2px;background:white;color:#a63636;border:0;padding:0;width:90%}.source{display:flex;align-items:center;gap:17px;padding:15px 19px}.srcIcon{height:46px;width:42px;display:grid;place-items:center;background:#ecf4ff;border-radius:6px;color:var(--blue);flex:none}.srcIcon svg{width:25px;height:25px}.source p{margin:4px 0 0;color:#465c74}.source .actions{margin-left:auto}.numbers{color:#0e5bc4;font-weight:600}.split{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:15px;align-items:start}.slip{font-family:SimSun,serif;color:#84412f;padding:21px;border:1px solid #cb9787;background:#fffdfa;font-size:16px;position:relative;margin:14px 0}.slip .paperTitle{color:inherit;font-size:21px}.slip th,.slip td{border-color:#c08877;background:transparent;white-space:normal;padding:10px;color:inherit}.slip th{width:23%;font-weight:400}.slip td{color:#383939;font-family:"Microsoft YaHei";font-size:14px}.slip p{margin:12px 0}.slip .water{font-size:13px;color:#af6956;text-align:right;margin-top:10px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 17px}.formgrid label{display:grid;gap:5px;color:#51647c}.formgrid input{width:100%;color:#123864}.formgrid label.wide{grid-column:1/-1}.formgrid input:not(:disabled){background:#fffdf6}.tax .paperTitle{letter-spacing:2px;font-size:23px}.tax .meta{color:#395d7f}.tax th{text-align:center;background:#e5f1fc;border-color:#a5c1de}.tax td{border-color:#abc1d8}.tax .readonly{background:#f4f7fb;text-align:right}.tax .edit{min-width:160px}.tax td:first-child{white-space:normal}.tax .cellnote{font-size:13px;color:#647a94;white-space:normal;max-width:420px}.tax .bar{background:#f7fbff}.seal{border:3px double #b14d42;color:#b14d42;padding:6px 14px;font-weight:bold;letter-spacing:4px;transform:rotate(-6deg);display:inline-block}.badinput{box-shadow:inset 0 0 0 2px #dd6056;background:#fff1f1!important}
+dialog{width:min(94vw,770px);max-height:88vh;border:none;border-radius:10px;padding:0;color:inherit;box-shadow:0 20px 70px #14263940}dialog::backdrop{background:#0d264c63}.dh{background:white;position:sticky;top:0;z-index:2;padding:14px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.dh button{font-size:22px}.body{padding:14px 23px 22px}.body p{line-height:1.85;margin:6px 0 12px}.body .row{margin:12px 0}.body .actions{margin-top:18px;justify-content:end}#toast{display:none;position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:30;color:white;background:#163553;border-radius:6px;padding:11px 19px;max-width:92%;box-shadow:0 8px 20px #20345527}#toast.show{display:block}.bar strong{margin-right:8px}.sp{height:12px}.empty{padding:35px;text-align:center;color:var(--muted)}.printOnly{display:none}.picked{background:#f0f7ff}.side{padding:17px}.side .panelTitle{padding:0 0 13px}
+@media(max-width:1240px){.frame{grid-template-columns:162px minmax(0,1fr)}.brand{width:162px;font-size:18px}.journal,#workspace{padding:15px}.split{grid-template-columns:1fr}.source{flex-wrap:wrap}.source .actions{margin-left:0}#autosave{display:none}nav button{padding:10px}.month{font-size:13px;padding:8px 4px}}
+@media(max-width:970px){.frame{display:block}nav{height:auto;display:flex;position:static;padding:6px;overflow:auto;gap:6px}nav button{width:auto;font-size:14px;gap:6px;padding:9px}nav small,.month,.env,.brand svg{display:none}.brand{width:auto;white-space:nowrap;padding:0 10px}#tabs{display:none}header{gap:3px;padding:0 6px}#company{font-size:14px;overflow:hidden;text-overflow:ellipsis;display:block}.bar,.pad,.journal,#workspace{padding:12px}.actions{gap:6px}.source{gap:9px}.book{min-width:810px}.formgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.brand{display:none}header{height:50px}#company{font-size:13px}header button{padding:5px}#mode{padding:4px}.head h1{font-size:18px}button{padding:7px 10px}#workspace{padding:8px}.bar select{width:100%}.source .actions{width:100%}.slip{padding:10px}.formgrid{grid-template-columns:1fr}.tax .paperTitle{font-size:18px}.paperTitle{font-size:22px}.body{padding:10px}.tax .edit{min-width:120px}.tax table{min-width:660px}}
+@page{size:A4 landscape;margin:11mm}
+@media print{body{background:white;color:black}header,nav,#tabs,.head,.bar,button,.actions,.tabbar,.hint,#toast,.noPrint,.source,.side{display:none!important}.printOnly{display:block}.frame,.split{display:block}#workspace,.panel{border:0;padding:0;box-shadow:none}.scroll{overflow:visible}.book{min-width:0}table{white-space:normal;font-size:12px}td,th{padding:5px;white-space:normal;height:auto}.tax input{font-size:13px}.tax td{height:30px}.panel{break-inside:auto}tr{break-inside:avoid}input,select{appearance:none;border:none!important}#workspace{max-width:100%}.slip{break-inside:avoid}}
+.book td.amount>div,.book td.amount .grid,.book tfoot .grid{height:46px}.book td.amount .grid{pointer-events:none}.book .grid i{border-left-color:#c7d9d3}.book .grid i:nth-child(10){border-left-color:#df7974}.book .grid i:first-child{border:0}.book select{padding:7px 4px}.slip table{table-layout:fixed}.slip .paperTitle{letter-spacing:2px}.slip .paperTitle span{padding-left:5px}.slip td{overflow-wrap:anywhere}.side{min-width:0}.tax .meta input{font-size:14px}
+@media(min-width:1050px) and (max-width:1240px){.split{grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr)}.slip,.side,.split .pad{padding:12px}.slip td,.slip th{padding:7px}.slip th{width:28%;font-size:14px}.meta{gap:6px}.formgrid{gap:10px}.split .paperTitle{font-size:21px}}
+@media(max-width:1049px){.split .side{margin-top:0}.formgrid input,.formgrid label{min-width:0}.bar{gap:6px}.slip{max-width:100%}.journal .meta{gap:9px}.book select{font-size:13px}}
+@media print{.meta input{color:black}.book .amount input{display:none}.book td .grid{font-size:15px}.slip .water{color:black}.panel .bar{display:flex!important}.panel .bar button{display:none!important}.tax td.edit input{width:100%}}
+
+.sjhead,.sjstrip,.sjcap,.sjlogo,.sjend,.sjfoot,.caseTop,.caseNumbers{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sjhead{background:#10473f;color:#effefa;border-radius:7px 7px 0 0;padding:18px 24px;gap:18px;border-bottom:3px solid #d3ac6a}
+.sjhead span:last-child{margin-left:auto;font-size:13px}
+.sjlogo{font-size:21px;font-weight:700;letter-spacing:2px;gap:9px;color:#164f43;white-space:nowrap}
+.sjlogo svg{width:31px;height:31px;color:#b39152}
+.sjhead .sjlogo{color:#ffe2af;font-size:23px}
+.sjhead svg{color:#dbb271}
+.bankPanel .tabbar .active{background:#f0f8f6;color:#136455;border-color:#136455}
+.sjmetrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid #dfebe7;padding:20px 0;background:linear-gradient(125deg,#fff,#f3faf7)}
+.sjmetrics div{padding:0 24px;border-right:1px solid #dfe8e5}
+.sjmetrics div:last-child{border:0}
+.sjmetrics small,.sjfoot small,.caseTop small,.panelTitle small{font-size:13px;font-weight:400;color:#607570}
+.sjmetrics strong{display:block;color:#133e36;font:600 clamp(18px,1.65vw,25px)/1.6 Arial}
+.sjbody .compact th{background:#edf6f3;color:#28584f}
+.sjbody .hint{margin:16px}
+.sjpaper{margin:20px auto 28px;width:94%;max-width:810px;padding:22px 28px 9px;color:#173f38;border:1px solid #77a69b;outline:1px solid #b8d3c9;outline-offset:-6px;background:linear-gradient(145deg,#fafffe,white 50%,#f4fbf9);font:15px/1.6 SimSun,serif;break-inside:avoid}
+.sjcap{border-bottom:2px solid #527d70;padding-bottom:10px}
+.sjcap small{letter-spacing:1px;font:14px "Microsoft Yahei",sans-serif}
+.sjpaper h2{font:bold 25px/1.7 SimSun,serif;letter-spacing:5px;text-align:center;margin:9px 0}
+.sjpaper table{white-space:normal;table-layout:fixed}
+.sjpaper th,.sjpaper td{border:1px solid #719b8e;white-space:normal;overflow-wrap:anywhere;height:auto;padding:10px 9px;font-size:15px;color:#173f38;background:transparent;text-align:left}
+.sjpaper th{background:#eaf5f1;width:16%;font-weight:bold;text-align:center}
+.sjpaper strong{font:600 17px Arial}
+.sjfoot{font-size:15px;line-height:1.9}
+.sjseal{color:#be3235;width:119px;height:119px;transform:rotate(-2deg);flex:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.sjfoot .sjseal{margin:-4px 12px 0 0}
+.sjstrip{margin-top:17px;border-top:1px dashed #94b3a8;background:#f7fbfa;padding:4px 17px;font-size:13px;line-height:1.85;color:#325a50;break-inside:avoid}
+.sjstrip .sjlogo{font-size:17px;justify-content:flex-start}
+.sjstrip .sjlogo svg{width:23px;height:23px}
+.sjstrip .sjseal{width:97px;height:97px}
+.side .sjpaper{padding:14px}
+.side .sjpaper th,.side .sjpaper td{padding:6px 4px;font-size:13px}
+.side .sjpaper th{width:18%}
+.side .sjfoot .sjseal{width:88px;height:88px;margin:0}
+.side .sjfoot{font-size:13px}
+.payform{padding:22px 28px;margin:8px auto 30px;max-width:790px;border:1px solid #b4cec6;border-top:3px solid #226759}
+.payform h2{color:#114c40;display:flex;justify-content:space-between;margin:0}
+.payform .formgrid label{display:grid;gap:7px}
+.payform .formgrid select,.payform .formgrid input{width:100%;min-width:0}
+.payform .hint{margin:14px 0 0}
+.flowWrap .bar{border-bottom:1px solid var(--line)}
+.caseTop{padding:14px 21px;background:#eff5fc;color:#193d66}
+.caseTop strong{font-size:17px}
+.caseBody,.caseSummary{padding:12px 21px 18px;line-height:1.8}
+.caseBody p,.caseSummary p{margin:6px 0}
+.caseBody b{color:#395476}
+.caseNumbers{margin:13px 0;padding:12px 14px;background:#f5f8fb;justify-content:flex-start;gap:6px 12px;border-left:3px solid #78a5d9}
+.caseNumbers span{margin-right:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.caseBal{padding-top:10px;margin-top:12px;border-top:1px dashed #c1d6cf;color:#186550}
+.caseBody .row{margin-top:15px}
+.caseSummary h3{margin:4px 0}
+.picked td{background:#f1f7ff}
+.handbook .caseCard,.handbook .caseSummary{margin:16px 0;border:1px solid #cad7df;break-inside:avoid}
+@media(max-width:860px){.sjmetrics{grid-template-columns:1fr 1fr;gap:12px}.sjmetrics div{padding:0 12px}.sjhead,.sjpaper,.payform,.caseBody{padding:14px}.sjpaper th,.sjpaper td{font-size:13px;padding:6px 4px}.sjfoot .sjseal{margin:0;width:90px;height:90px}.sjstrip,.sjfoot{gap:5px}.bankPanel .tabbar button{padding:0 11px}.caseNumbers{display:grid;grid-template-columns:auto 1fr}.sjhead span:last-child{margin:0}.payform .formgrid{grid-template-columns:1fr}}
+@media print{.bankPanel .sjhead{background:white;color:#164f43;padding:7px}.bankPanel .sjhead .sjlogo{color:#164f43}.panel.bankPanel .bar{display:none!important}.sjpaper{width:100%;margin:0 auto}.sjpaper .sjfoot{min-height:110px}.sjstrip{margin-top:9px;padding:0 12px}.sjstrip .sjseal{height:82px;width:82px}.handbook,.caseCard,.sjpaper,.sjstrip{print-color-adjust:exact;-webkit-print-color-adjust:exact}.handbook .caseCard,.handbook .caseSummary{margin:10px 0}.caseBody,.caseTop,.caseSummary{padding:8px 12px;font-size:13px;line-height:1.5}.caseNumbers,.caseBal{padding:6px;margin:6px 0}.caseBody p{margin:4px 0}.sjmetrics{padding:9px 0}.sjbody .compact td,.sjbody .compact th{height:auto;padding:7px 4px}}
+
+.monthReview summary{cursor:pointer;color:#135591;padding:16px 20px;background:#f4f8fd;font-weight:600}
+.fp,.taxSlip,.paystub{max-width:960px;margin:16px auto;padding:20px;background:#fff;font:15px/1.8 SimSun,serif;color:#293442;break-inside:avoid}
+.fpHead,.fpPart{display:grid;align-items:center;gap:10px;grid-template-columns:1fr 3fr 1.3fr}
+.fpHead{padding-bottom:14px;color:#994131}.fpHead h2{font-size:23px;text-align:center;border-bottom:4px double #a34a36;margin:4px}.fpHead>span{width:90px;border:2px solid #bd4444;text-align:center;line-height:1.45;transform:rotate(-5deg);color:#b12b2b}.fpHead small{line-height:1.6}
+.fpPart{grid-template-columns:55px 1fr 55px 1fr;border:1px solid #b07c63;border-bottom:0;padding:10px}
+.fpPart b{color:#9a4629;font-weight:400}.fpPart strong{font-weight:500}
+.fp table{white-space:normal;table-layout:auto}
+.fp th,.fp td{border:1px solid #b07c63;background:#fff;white-space:normal;font:14px/1.6 SimSun,serif;text-align:right;padding:8px 6px;overflow-wrap:anywhere}.fp th{color:#913b24;text-align:center}.fp td:first-child{text-align:left}.fpLine{border:1px solid #b07c63;border-top:0;padding:7px 12px}
+.side .fp{font-size:13px;min-width:640px}.side,.body{overflow:auto}.side .fpHead h2{font-size:17px}.body .fp{padding:5px}
+.taxSlip,.paystub{max-width:760px;padding:16px 24px;border:1px solid #7192b6;outline:1px solid #a3bdd7;outline-offset:-6px}
+.taxSlip h2,.paystub h2{font-size:21px;text-align:center;color:#164378}
+.tax .compact .edit input{min-width:92px}.tax .compact .edit{min-width:96px}
+.invoicePanel{overflow:auto}
+@media(max-width:730px){.invoicePanel .fp{min-width:680px}.fpHead h2{font-size:18px}.bar select{max-width:100%}.taxSlip{padding:12px}.fp{padding:12px}}
+@media print{.panel.invoicePanel .bar{display:none!important}.fp,.taxSlip,.paystub{print-color-adjust:exact;-webkit-print-color-adjust:exact;margin:6px auto;padding:11px}.fp+.fp{break-before:page}.fpHead h2{font-size:19px}.fp td,.fp th{font-size:13px}.tax .compact .edit input{min-width:50px}.invoicePanel{overflow:visible}}
+#back{padding:4px 12px;border:1px solid #ffffff65;background:#ffffff16;color:white;border-radius:5px;white-space:nowrap}#back:disabled{opacity:.6}#back:hover{background:#ffffff30}
+.book td select.auxPick{height:32px;background:#edf6fc;color:#165890;border-top:1px solid #bbd5e7;font-size:13px}
+.expenseGrid{display:grid;grid-template-columns:minmax(470px,1.2fr) minmax(380px,1fr);align-items:start;gap:14px}
+.proof{font:14px/1.7 "Microsoft YaHei",sans-serif;max-width:710px;width:95%;margin:16px auto;padding:18px;color:#1c3b58;border:1px solid #95afc1;background:#fbfdff;outline:1px solid #c8d6df;outline-offset:-6px;break-inside:avoid}
+.proof .proofTop,.proofSum{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.proofTop strong{font-size:16px}.proofTop span{font-size:12px}.proofTop:first-child span{font-size:12px;border:1.5px solid #bd4545;color:#b73838;padding:2px 6px;transform:rotate(-4deg)}
+.proof h2{text-align:center;border-bottom:3px double currentColor;padding-bottom:9px;letter-spacing:2px;font-size:19px}
+.proof table{white-space:normal;margin:9px 0}
+.proof th,.proof td{border:1px solid #b1c8d5;background:transparent;white-space:normal;height:auto;padding:7px 8px;overflow-wrap:anywhere;font-size:13px}
+.proof th{width:28%;color:#405d74;background:#eaf4f936}
+.proofSum{border-bottom:1px dashed currentColor;padding:5px 0 12px;margin-bottom:10px;font-weight:bold}
+.proof.air{border-top:6px solid #164684;background:linear-gradient(140deg,#eef7ff,#fff 60%)}
+.proof.rail{border-top:6px solid #237697;background:#f0f9fd}.proof.rail tr:nth-child(3) td,.proof.air tr:nth-child(3) td{font-size:16px;font-weight:700}
+.proof.taxi{max-width:335px;background:#fffef7;color:#473b2f;border:1px dashed #9f988b;font-family:Consolas,SimSun,monospace}.proof.taxi th,.proof.taxi td{border:0;border-bottom:1px dashed #b8ab9b}.proof.hotel{color:#924833;border-color:#bf9676;background:#fffcf8}
+.claim p{line-height:1.8}.claim .edit{width:26%}.claim .edit input{min-width:88px;width:100%}.claim td{white-space:normal}.claim .paperTitle{font-size:22px}
+@media(max-width:1160px){.expenseGrid{display:block}.expenseGrid .side{margin-top:14px}.proof{width:96%}.expenseGrid .side .bar{justify-content:center}}
+@media(max-width:790px){header{flex-wrap:wrap;height:auto;min-height:50px}header #back{display:inline-flex!important;padding:4px 6px;font-size:12px}#autosave{display:none}.claim .edit{min-width:94px}.proof{padding:14px}.expenseGrid .pad{padding:10px}}
+@media print{.expenseGrid{display:block}.proof{margin:8px auto;print-color-adjust:exact;-webkit-print-color-adjust:exact}.blankTrip{break-before:page}.claim{break-inside:avoid}.claim .compact td{height:26px;padding:2px 5px}.book td select.auxPick{height:24px}#back{display:none!important}}
+.ticket{margin:16px auto 24px;padding:18px 20px 12px;width:94%;max-width:750px;background:linear-gradient(135deg,#f7fbff,#eef5ff 60%,white);border:1px solid #8ba9c8;border-top:6px solid #254c80;color:#18375d;break-inside:avoid}
+.ticket.railway{background:linear-gradient(145deg,#f1fbfb,#ddf3f5 65%,#f7fdfd);border-color:#70abb5;border-top-color:#147584;color:#11454b}
+.tickTop,.tickMeta,.routeLine{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.tickMeta{font-size:12px;margin:9px 0}.tickTop span{color:#ad3834;border:1px solid;padding:3px 6px;font-size:12px;transform:rotate(-4deg)}
+.ticket h2{font:bold 20px/1.55 SimSun,serif;text-align:center;letter-spacing:1px;border-bottom:3px double;padding-bottom:10px;margin-bottom:8px}
+.routeLine{padding:16px 0;text-align:center;gap:13px}.routeLine div:nth-child(2){flex:1;font-size:13px}.routeLine b{font-size:21px;letter-spacing:1px}.ticket small{display:block;font-size:12px;opacity:.86;margin:4px 0}
+.routeArrow{border-bottom:2px solid;position:relative;margin:8px}.routeArrow:after{content:"";position:absolute;bottom:-2px;right:0;border:5px solid transparent;border-right-color:currentColor;border-bottom-color:currentColor}
+.pax{line-height:1.8;font-size:13px;padding:8px 0;border-top:1px dashed #8fa4b6}.pax span{font:14px Consolas,monospace}
+.travelCells{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#b0c9de;border:1px solid #b0c9de;margin-bottom:10px}.travelCells div{background:#ffffffee;padding:7px 10px}.travelCells b{font-size:14px}.railway .travelCells{background:#93c4cd}
+@media(max-width:650px){.travelCells{grid-template-columns:1fr 1fr}.ticket{padding:12px}.routeLine b{font-size:17px}}
+@media print{.ticket{print-color-adjust:exact;-webkit-print-color-adjust:exact}button.flat{display:inline!important;background:transparent!important;border:0!important;color:#111!important;padding:0!important;height:auto!important}.actions button.flat,.bar button.flat{display:none!important}.tripSet .ticket.plane{break-after:page}.ticket h2{font-size:18px}.ticket .routeLine{padding:6px 0}.proof th,.proof td{padding:5px}}
+.gradeBar,.gradeMetrics,.gradeMetrics>div,.gradeFoot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gradeBar{justify-content:space-between;padding:10px 15px;border:1px solid #d7e4f3;background:#f6faff;color:#617488;margin:0 0 13px;border-radius:6px;font-size:13px}.gradeBar b{color:#163e70}
+.gradeBar button{height:31px}.gradeMetrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:20px 12px;background:linear-gradient(135deg,#f6faff,white);border-bottom:1px solid #dce5ef}
+.gradeMetrics>div{flex-direction:column;align-items:flex-start;gap:6px;padding:3px 18px;color:#5b7188;font-size:14px;border-right:1px solid #dee8f2}.gradeMetrics>div:last-child{border:0}
+.gradeMetrics strong{font:600 28px/1.3 Arial;color:#174e91}.gradeMetrics small{font-size:15px;color:#61758d}
+dialog:has(.keyTable){width:min(96vw,1050px);max-height:90vh}
+.lessonTitle{padding:13px 18px;margin:0 0 14px;background:#f0f6fd;border-left:4px solid #2269b6;line-height:1.65}.lessonTitle h3{margin:0 0 6px;font-size:16px;color:#17385e}.lessonTitle strong{font-size:20px;color:#1157a0}.lessonTitle p{margin:3px 0;color:#456582}
+.keyTable table{min-width:605px;white-space:normal;table-layout:auto}.keyTable td,.keyTable th{white-space:normal;line-height:1.65;overflow-wrap:anywhere;min-width:84px;vertical-align:top}.keyTable th:last-child,.keyTable td:last-child{width:39%;min-width:165px}.keyTable td b{color:#12614e}.keyTable .miss td{background:#fff6ea}.keyTable .miss td:nth-child(2){color:#a44518;font-weight:600}
+.lessonNote{background:#f5f9fc;border:1px solid #d9e4ef;margin-top:14px;padding:13px 17px;line-height:1.7;border-radius:5px}.lessonNote strong{color:#244d79}.lessonNote p{margin:4px 0}.gradeFoot{position:sticky;bottom:-2px;padding:12px 0;background:white;justify-content:flex-end;border-top:1px solid #e0e9f2}
+.lecture{margin:28px 0 16px;break-inside:avoid}.lecture h2{font-size:17px;color:#1b416b;break-after:avoid}#markList{scroll-margin-top:115px}
+@media(max-width:820px){.gradeMetrics{grid-template-columns:1fr 1fr}.gradeMetrics>div{padding:6px}.gradeMetrics strong{font-size:23px}.gradeBar{padding:7px}.gradeFoot{position:static}}
+@media print{.gradeMetrics{grid-template-columns:repeat(4,1fr)}.keyTable table{min-width:0}.keyTable td,.keyTable th{font-size:12px;padding:4px 5px;min-width:0}.lecture{margin:10px 0}.lecture h2{font-size:15px}.lessonNote{font-size:12px;padding:6px}.gradeBar{display:none!important}}
+</style></head>
+<body><header><div class="brand"><svg viewBox="0 0 36 36"><path fill="#fff" d="M4 5h21l-6 7H4zm28 26H10l7-7h15z"/><path fill="#70e1f1" d="M28 5h6L10 31H3z"/></svg>知税云账</div><button id="company" data-do="profile">江苏澄川商贸有限公司</button><span class="env">教学模拟</span><button id="back" data-do="back">← 返回上一页</button><div class="stretch"></div><span id="autosave"></span><button data-do="help">操作手册</button><button data-do="books" id="mode"></button></header>
+<div class="frame"><nav></nav><main><div id="tabs"></div><div id="workspace"></div></main></div>
+<dialog id="modal"></dialog><div id="toast" role="status"></div>
+<script>const {slips,policies}={"slips":[["01","收回上月货款","银行收款回单","东港书店","上月赊销货款 45,200 元全部到账。上月已确认收入和销项税额。"],["02","结清期初应付款","银行付款回单","林达家具厂","银行支付 33,900 元，结清上月全部货款。采购发票已于上月入账。"],["03","采购办公椅 · 现付","采购合同 CG01、专票及入库单","林达家具厂","购入 C1 办公椅 500 把，不含税单价 190 元，税率 13%。货已入库，银行全额付款。"],["05","采购办公椅 · 赊购","采购合同 CG02、专票及入库单","青山家具厂","再次购入 C1 办公椅 500 把，不含税单价 200 元，税率 13%。验收入库，款项未付。"],["07","批发办公椅 · 赊销","销售合同 XS01、专票及出库单","瑞安办公设备公司","售出 C1 办公椅 600 把，不含税单价 320 元，税率 13%。已交付、开票，货款未收。"],["09","门店零售 · 第一批","零售汇总表及普通发票","个人顾客","零售 C1 办公椅 100 把，含税单价 339 元，税率 13%。货款全部到账，无书面合同。"],["11","批发退货 · 红字冲减","红字专票、合同变更单及退货入库单","瑞安办公设备公司","客户退回 7 日售出的 20 把 C1 办公椅，按原价冲减应收款。货已入库，红字发票已开，双方书面调减原合同价款。"],["13","收取部分批发货款","银行收款回单","瑞安办公设备公司","收到客户支付的 150,000 元，用于抵减 7 日合同项下的欠款。"],["15","支付部分采购货款","银行付款回单","青山家具厂","向 5 日的供应商转账 60,000 元，剩余货款下月支付。"],["18","门店零售 · 第二批","零售汇总表及普通发票","个人顾客","零售 C1 办公椅 200 把，含税单价 339 元，税率 13%。当日全额到账，无书面合同。"],["20","支付系统使用费","增值税专票及付款回单","云帆科技公司","当月管理系统服务费价税合计 3,180 元，税率 6%，银行支付，计入当月管理费用。"],["23","库存商品改用于福利","领料单及福利发放表","管理部门","期初库存的 10 套茶具全部发给管理人员，成本每套 200 元，原购入税率 13%，前期进项已全额抵扣。当日计提并发放福利。"],["26","计提管理人员工资","薪酬汇总表","管理部门","计提 6 月管理人员薪酬 32,000 元，下月支付。此数不包括 23 日发放的福利，其他薪酬事项忽略。"],["29","计提设备折旧","折旧计算表","管理部门","本月管理设备应计折旧 2,000 元。设备仍在使用，未发生处置。"],["30","支付门店保洁费","普通发票及付款回单","清源保洁公司","银行支付本月日常保洁费 1,000 元，取得普通发票，按题设不得抵扣，全额计入管理费用。"]],"policies":[["公司概况","本公司为位于江苏省南京市市区的虚构居民企业，主营办公椅批发及零售，增值税一般纳税人，实行一般计税。你负责 2026 年 6 月核算及第二季度申报。金额单位为人民币元。"],["期初资产与负债","6 月 1 日银行存款 300,000，应收账款 45,200，应付账款 33,900。固定资产原值 120,000，累计折旧 20,000。应交印花税 150，所有者权益合计 449,150。其余科目无期初余额。"],["期初库存与成本","C1 办公椅 200 把，单位成本 180 元。茶具 10 套，单位成本 200 元，原进项已抵扣。按品种采用全月一次加权平均法，月末统一结转销售成本，盘点无差异。"],["增值税与附加 · 按月","货物 13%，系统服务 6%。本月专票均合规并已确认抵扣，销售退回已办红字手续。无期初留抵、预缴、消费税和其他调整。按本月应纳增值税全额实缴计算城建税 7%、教育费附加 3%、地方教育附加 2%。"],["印花税 · 按季","6 月只对 CG01、CG02、XS01 三份买卖合同计税，均在当月签订，增值税款单独列明。销售合同按书面变更后的金额计税。4—5 月合同计税金额 500,000 元，已计提印花税 150 元，尚未申报缴纳。税率为万分之三。"],["企业所得税 · 按季预缴","1—5 月累计利润总额 235,441.14 元，第一季度已预缴 45,000 元。累计实际利润额按累计利润总额计算，税率 25%。无以前年度亏损、纳税调整或优惠。6 月除题中业务外无其他损益，增值税不计入税金及附加。"],["课堂约定","本企业不适用小微企业优惠或其他减免。工资只练习费用计提，不涉及个人所得税和社保申报。申报表按课堂任务简化，核算结果保留两位小数。所有业务、单据与申报回执均为模拟。"]]};</script><script>'use strict';
+const company='江苏澄川商贸有限公司';
+const accounts={1001:'库存现金',1002:'银行存款',1122:'应收账款',1405:'库存商品',1601:'固定资产',1602:'累计折旧',2202:'应付账款',2211:'应付职工薪酬',22210101:'应交增值税-进项税额',22210102:'应交增值税-销项税额',22210103:'应交增值税-进项税额转出',22210104:'应交增值税-转出未交增值税',222102:'未交增值税',222103:'应交城市维护建设税',222104:'应交教育费附加',222105:'应交地方教育附加',222106:'应交印花税',222107:'应交企业所得税',4001:'实收资本',4103:'本年利润',4104:'利润分配-未分配利润',6001:'主营业务收入',6401:'主营业务成本',6403:'税金及附加',6601:'销售费用',6602:'管理费用',6801:'所得税费用'};
+const opening={1002:300000,1122:45200,1405:38000,1601:120000,1602:-20000,2202:-33900,222106:-150,4001:-150000,4103:-190441.14,4104:-108708.86};
+const inn=22210101,out=22210102,trans=22210103;
+const spec=[
+ ['收款单','货款',1,45200,0,1002,1122],['付款单','货款',1,33900,0,2202,1002],
+ ['采购入库单','C1 办公椅',500,190,13,1405,1002],['采购入库单','C1 办公椅',500,200,13,1405,2202],
+ ['销售出库单','C1 办公椅',600,320,13,1122,6001],['零售汇总单','C1 办公椅',100,339,13,1002,6001],
+ ['销售退货单','C1 办公椅',20,320,13,6001,1122],['收款单','货款',1,150000,0,1002,1122],
+ ['付款单','货款',1,60000,0,2202,1002],['零售汇总单','C1 办公椅',200,339,13,1002,6001],
+ ['费用报销单','系统服务费',1,3180,6,6602,1002],['福利领用单','茶具',10,200,13,6602,2211],
+ ['薪酬计提单','管理人员工资',1,32000,0,6602,2211],['折旧计提单','管理设备折旧',1,2000,0,6602,1602],
+ ['费用报销单','保洁费',1,1000,0,6602,1002]
+];
+const kinds=['业务单据','凭证录入','凭证管理','科目余额表','明细账','存货核算','税费计算','期末结转','纳税申报','申报记录'];
+const tabs=['销售明细','进项明细','增值税主表','附加税费','印花税','企业所得税'];
+const icons=['M5 3h14v18l-4-2-3 2-3-2-4 2ZM9 8h6M9 12h6','M12 4H4v16h16v-8M10 14l1-4L19 2l3 3-8 8ZM16 5l3 3','M4 4h16v16H4ZM8 8h8M8 12h8M8 16h4','M3 4h18v16H3ZM3 10h18M3 15h18M10 10v10','M4 3h16v18H4ZM8 3v18M12 8h5M12 12h5','M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10','M5 2h14v20H5ZM8 7h8M9 12h.1M15 12h.1M9 17h.1M15 17h.1','M20 10a8 8 0 1 0-1 7M20 4v6h-6M12 7v5l3 2','M3 9l9-6 9 6ZM5 11v7M10 11v7M14 11v7M19 11v7M3 21h18','M6 3h12v18H6ZM9 9h6M9 14l2 2 4-4','M3 5h18v16H3ZM3 10h18M8 2v6M16 2v6','M12 4v16M4 12h16','M4 4h13l3 3v13H4ZM8 4v6h8V4M8 20v-6h8v6','M5 9V3h14v6M5 18H2V9h20v9h-3M6 14h12v7H6Z','M5 12l5 5L20 6'];
+const $=id=>document.getElementById(id),ws=$('workspace'),modal=$('modal');
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const ic=i=>'<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[i]+'"/></svg>';
+const b=(cmd,t,c='',i=-1)=>'<button type="button" data-do="'+cmd+'" class="'+c+'">'+(i<0?'':ic(i))+t+'</button>';
+const link=(a,t)=>b(a,t,'flat'),primary=(a,t,i)=>b(a,t,'blue',i),tag=(s,ok)=>'<span class="tag '+(ok?'ok':'')+'">'+s+'</span>';
+const pad=n=>String(n).padStart(3,'0'),no=i=>'DJ-2606-'+pad(rank(i)+1),vn=i=>'记-'+pad(rank(i)+1);
+const num=v=>Number(String(v??'').trim().replaceAll(',',''))||0,r=n=>Math.round((n+1e-9)*100)/100;
+const good=v=>/^(?:\d{1,9}|\d{1,3}(?:,\d{3}){1,2})(?:\.\d{1,2})?$/.test(String(v??'').trim());
+const fmt=n=>num(n).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2}),amt=n=>'<td class="num">'+(num(n)?fmt(n):'')+'</td>';
+const opt=(v,t,x)=>'<option value="'+esc(v)+'" '+(String(v)===String(x)?'selected':'')+'>'+esc(t)+'</option>';
+const options=(d,x)=>Object.entries(d).map(([v,t])=>opt(v,t,x)).join('');
+const wrap=(s,c='')=>'<section class="panel '+c+'">'+s+'</section>';
+const scroll=s=>'<div class="scroll">'+s+'</div>',head=(title,actions='')=>'<div class="head"><h1>'+title+'</h1><div class="actions">'+actions+'</div></div>';
+const th=a=>'<thead><tr>'+a.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead>';
+const table=(names,body,c='')=>scroll('<table class="'+c+'">'+th(names)+'<tbody>'+body+'</tbody></table>');
+const print=b('print','打印','',13),badge=(i)=>state.v[i]?.posted?tag('已过账',1):state.v[i]?.saved?tag('已保存',1):tag('草稿');
+const hint=(s,w=false)=>'<div class="hint '+(w?'warn':'')+'">'+s+'</div>';
+const empty=s=>'<div class="empty">'+s+'</div>';
+const input=(path,val,label,extra='')=>'<input autocomplete="off" data-path="'+path+'" aria-label="'+esc(label)+'" value="'+esc(val)+'" '+extra+'>';
+const field=(n,k,v,l=false,extra='')=>'<label>'+n+input(k,v,n,(l?'disabled ':'')+extra)+'</label>';
+function show(title,body){modal.innerHTML='<div class="dh"><h2>'+title+'</h2>'+link('close','×')+'</div><div class="body">'+body+'</div>';if(!modal.open)modal.showModal();modal.scrollTop=0}
+let timer;
+function say(s){$('toast').textContent=s;$('toast').className='show';clearTimeout(timer);timer=setTimeout(()=>$('toast').className='',3200)}
+const rateInc=i=>[5,9,10,17,20].includes(i);
+function original(i){
+ const [type,item,q,p,rate]=spec[i],s=slips[i];
+ return {date:'2026-06-'+s[0],party:s[3],item,q:String(q),p:String(p),rate:String(rate),summary:s[1],clerk:'实训会计',saved:true}
+}
+function amounts(i,d){
+ const n=num(d.q)*num(d.p),rate=num(d.rate)/100,base=r(rateInc(i)?n/(1+rate):n),tax=r(base*rate);
+ return {base,tax,gross:r(base+tax)}
+}
+const blankRow=()=>({summary:'',code:'',d:'',c:''});
+function voucher(i,lines=[],title='',date='2026-06-30'){
+ const rows=lines.map(([code,d,c])=>({code:String(code),summary:title,d:d?String(r(d)):'',c:c?String(r(c)):''}));
+ while(rows.length<5)rows.push(blankRow());
+ return {date,attach:i<N?'1':'0',maker:'实训会计',rows,saved:false,posted:false}
+}
+function fromBill(i,d){
+ const {base:x,tax:t,gross:g}=amounts(i,d),[,,,,,dr,cr]=spec[i];
+ let lines=[[dr,g],[cr,0,g]];
+ if([2,3,10,12,13,35,36,38,42].includes(i))lines=[[dr,x],[inn,t],[cr,0,g]];
+ if([4,5,9,16,17,21].includes(i))lines=[[dr,g],[cr,0,x],[out,0,t]];
+ if(i===15)lines=[[1002,g],[1405,0,x],[inn,0,t]];
+ if(i===18)lines=[[2203,10000],[1122,r(g-10000)],[6001,0,x],[out,0,t]];
+ if(i===28)lines=[[2211,r(g+personal+pitTotal)],[1002,0,g],[222108,0,pitTotal],[2241,0,personal]];
+ if(i===29)lines=[[221102,r(g-personal)],[2241,personal],[1002,0,g]];
+ if(i===33)lines=[[222103,672],[222104,288],[222105,192],[1002,0,g]];
+ if(i===6||i===20)lines=[[dr,x],[out,t],[cr,0,g]];
+ if(i===11)lines=[[6602,g],[2211,0,g],[2211,g],[1405,0,x],[trans,0,t]];
+ const v=voucher(i,extraLines(i,g)||lines,d.summary,d.date);
+ for(const row of v.rows)if(row.code&&auxNames[row.code])row.aux=projectFor(i,row.code);
+ if(i===45)v.attach='5';
+ return v
+}
+function fresh(demo=false){
+ const x={v:{},docs:{},work:{},forms:{},wage:{},trip:{},invoice:{},receipts:[],who:'实训会计'};
+ if(demo){
+ x.trip=Object.fromEntries(tripFields.map(([k,n,v])=>[k,String(v)]));
+ slips.forEach((_,i)=>{x.docs[i]=original(i);x.v[i]={...fromBill(i,x.docs[i]),saved:true,posted:true}});
+ x.v[N]={...voucher(N,[[6401,208400],[1405,0,208400]],'结转销售成本'),saved:true,posted:true};
+ }
+ return x
+}
+let mode='practice',state,page=11,current=32,doc=32,sub=2,detail=1002,filter='',status='',ledgerFrom='2026-06-01',ledgerTo='2026-06-30';
+const prefix='cc-finance-26.6-v6:';
+function load(){try{state=JSON.parse(localStorage.getItem(prefix+mode))||fresh(mode==='demo')}catch{state=fresh(mode==='demo')}}
+function save(){try{localStorage.setItem(prefix+mode,JSON.stringify(state));localStorage.setItem(prefix+'mode',mode);$('autosave').textContent='已保存至本机'}catch{$('autosave').textContent='无法保存，请勿刷新'}}
+try{mode=localStorage.getItem(prefix+'mode')==='demo'?'demo':'practice'}catch{}
+const posted=()=>Object.entries(state.v).filter(([i,v])=>v.posted).sort((a,b)=>a[1].date.localeCompare(b[1].date)||rank(a[0])-rank(b[0]));
+const frozen=()=>state.receipts.some(x=>x.kind<3&&!x.void);
+function sums(v){return ['d','c'].map(k=>r(v.rows.reduce((a,x)=>a+num(x[k]),0)))}
+function books(){
+ const a={};for(const k in accounts)a[k]={begin:opening[k]||0,d:0,c:0,end:opening[k]||0};
+ for(const [i,v] of posted())for(const x of v.rows)if(x.code&&a[x.code]){
+ const z=a[x.code];z.d=r(z.d+num(x.d));z.c=r(z.c+num(x.c));z.end=r(z.begin+z.d-z.c)}
+ return a
+}
+function chk(v){
+ if(!/^2026-06-(0[1-9]|[12]\d|30)$/.test(v.date))return '凭证日期应在本会计期间内';
+ if(!v.maker.trim()||!/^\d{1,3}$/.test(v.attach))return '请检查制单人和附件张数';
+ for(const [i,x] of v.rows.entries()){
+ if(!x.code&&!x.summary&&!x.d&&!x.c)continue;
+ if(!x.summary.trim()||!accounts[x.code])return '第 '+(i+1)+' 行缺少摘要或有效科目';
+ if((x.d&&!good(x.d))||(x.c&&!good(x.c))||(+!!num(x.d)+ +!!num(x.c))!==1)return '第 '+(i+1)+' 行请在借、贷一侧填写正数，最多两位小数';
+ }
+ const [d,c]=sums(v);return !d?'请填写会计分录':d!==c?'借贷不平，差额 '+fmt(Math.abs(d-c))+' 元':d>=1e9?'金额超过本账套凭证上限':''
+}
+function profile(){show('账套资料 · 澄川商贸',policies.map(([k,v])=>'<h3>'+k+'</h3><p>'+v+'</p>').join('')+'<p>期初权益按实收资本 150,000 元、本年利润 190,441.14 元和未分配利润 '+fmt(-opening[4104])+' 元列示。</p>')}
+function source(i){
+ if(priorTax(i))return taxSlip(i)+bankPaper(i);
+ if(proofMap[i]||[37,45].includes(i))return quarterProof(i)+annex(i);
+ if(invoices.includes(i))return invoicePaper(i)+annex(i)+'<div class="pad">'+slips[i][4]+'</div>';
+ if([26,27,28,29].includes(i))return '<h3>工资及社保结算明细</h3>'+salaryTable()+hint(slips[i][4]);
+ if(settle.includes(i))return bankPaper(i);
+ const d=original(i),a=amounts(i,d),s=slips[i],t=spec[i],bank=[0,1,7,8].includes(i),sale=[4,5,6,9].includes(i);
+ const pair=(k,v)=>'<tr><th>'+k+'</th><td>'+v+'</td></tr>';
+ return '<div class="slip"><div class="paperTitle"><span>'+(bank?'银行电子回单':s[2].split('、')[0].split('及')[0])+'</span></div><div class="meta"><span>'+d.date+'</span><span>模拟号　'+no(i)+'</span></div><table>'+pair(bank?'付款单位':sale?'销售单位':'经办单位',bank&&[0,7].includes(i)?d.party:company)+pair(bank?'收款单位':sale?'购买单位':'对方单位',bank&&[0,7].includes(i)?company:d.party)+pair('业务内容',s[4])+(bank?pair('结算方式','银行转账'):pair('项目名称',d.item+'　×　'+d.q+'　　'+(rateInc(i)?'含税':'不含税')+'单价　'+fmt(d.p)))+(d.rate!=='0'?pair(i===11?'原进项税':'税额',d.rate+'%　　'+fmt(a.tax)):'')+pair(i===6?'退回价税合计':i===11?'福利成本':'合计金额','¥ '+fmt(a.gross)+'　'+upper(a.gross))+'</table><div class="water">教学模拟 · 不得用作真实票据</div></div>'
+}
+function docList(){
+ return head('业务单据',b('p:11','逐笔业务流程')+b('profile','企业资料')+primary('doc:32','填制单据',11))+wrap('<div class="bar"><strong>原始单据簿</strong><span class="muted">2026 年 6 月　共 50 笔</span><div class="stretch"></div><select id="filter">'+options({'':'全部单据',open:'未填制',done:'已填制'},filter)+'</select></div>'+table(['单据编号','日期','单据类型','业务摘要','往来单位 / 部门','填单状态','关联凭证','操作'],order.map(i=>{const s=slips[i];
+ const d=state.docs[i],v=state.v[i];if(filter&&(filter==='done')!==!!d?.saved)return '';
+ return '<tr><td>'+link('src:'+i,no(i))+'</td><td>06-'+s[0]+'</td><td>'+spec[i][0]+'</td><td>'+link('route:'+i,s[1])+'</td><td>'+s[3]+'</td><td>'+(d?.saved?tag('已填制',1):tag('未填制'))+'</td><td>'+(v?link('v:'+i,vn(i)):'—')+'</td><td>'+link('doc:'+i,d?.saved?'查看 / 编辑':'填单')+link('v:'+i,'凭证')+'</td></tr>'
+ }).join('')))
+}
+function docPage(){
+ if(doc===45)return tripPage();
+ const i=doc,t=spec[i],s=slips[i],d=state.docs[i]??=( {...original(i),party:'',summary:'',q:t[2]===1?'1':'',p:'',saved:false} ),lock=!!state.v[i]?.posted;
+ const f=(name,k,ext='')=>field(name,'docs.'+i+'.'+k,d[k],lock,ext);
+ return head('单据填制　'+tag(d.saved?'已保存':'草稿',d.saved),(invoices.includes(i)?b('invoice:'+i,'查看发票'):'')+b('p:0','单据列表')+b('flow:'+i,'业务说明')+b('src:'+i,'查看原单')+print+(!lock?b('copydoc','读取原单')+b('savedoc','保存单据','line',12)+primary('generate','生成凭证'):primary('v:'+i,'查看凭证')))+
+ wrap('<div class="bar">'+selector(i,'docsPick')+'<span class="muted">来源　'+s[2]+'</span></div>')+
+ '<div class="split">'+wrap('<div class="paperTitle"><span>'+t[0]+'</span></div><div class="meta"><span>'+company+'</span><span>单据号　'+no(i)+'</span></div><div class="formgrid">'+f('业务日期','date','type="date" min="2026-06-01" max="2026-06-30"')+f('往来单位 / 部门','party')+f('业务摘要','summary')+f('经办人','clerk')+f('商品 / 费用项目','item')+f('数量','q')+f(rateInc(i)?'含税单价（元）':t[4]?'不含税单价（元）':'单价 / 金额（元）','p')+f(i===11?'原进项税率（%）':'计入本单的税率（%）','rate')+'</div><div class="sp"></div><div id="docAmounts">'+amountTable(i,d)+'</div><div class="sig"><span>制单　'+esc(d.clerk)+'</span><span>复核　____________</span></div>'+hint(lock?'该单据已过账，须先在凭证管理取消过账才能更正。':'可对照原始资料手工填单，或读取原单后核对。退货单按正数填列，制证时冲减收入。') ,'pad')+wrap('<div class="panelTitle">'+ic(0)+'原始资料</div>'+source(i)+(cashMap[i]&&!priorTax(i)&&!settle.includes(i)?bankPaper(i):''),'side')+'</div>'
+}
+function selector(i,id){return '<select id="'+id+'" aria-label="选择业务">'+order.map(j=>opt(j,no(j)+'　'+slips[j][1],i)).join('')+'</select>'}
+function amountTable(i,d){const a=amounts(i,d);return table(['金额',i===11?'转出税额':'税额',i===11?'福利成本':'合计（元）'],'<tr class="sum">'+[a.base,a.tax,a.gross].map(x=>'<td class="num">'+fmt(x)+'</td>').join('')+'</tr>')}
+
+
+// 六月综合业务。业务 ID 固定，凭证序号按发生日排列。
+const tripID=45,priorTax=i=>i>=32&&i<=34;
+const tripReasons='北京办公设备渠道洽谈及样品验收';
+const quarterData=[
+ ['10','打印机折扣现购','CG05 合同、同票折扣专票、验收单','锦川数字设备公司','采购入库单','P2 激光打印机',20,1000,13,1405,1002,-22600,'订购 20 台，原未税单价 1,250 元。按合同享受八折，商品行和折扣行列在同一张专票上。','核对折扣 5,000 元，按折后单价 1,000 元验收入库。通过石金银行立即付清。','按净额 20,000 元计入买卖合同计税金额，税款单列。'],
+ ['12','报销办公用品费','办公用品专票、领用清单','乐禾文具公司','费用报销单','办公耗材包',10,50,13,6602,1002,-565,'行政部领用 10 包文件夹、签字笔等办公用品，未税单价 50 元，已全部耗用。','核对领用清单和专票，银行直付，费用明细选办公费。','本批内部消耗，不作为库存商品入账。'],
+ ['14','报销市内交通费','出租汽车客票、市内用车申请','沈知夏','费用报销单','市内交通费',1,90,0,6602,1002,-90,'出纳往返银行与仓库核对结算资料，垫付出租车费 90 元。','凭市内用车申请和出租车客票报销，转账给沈知夏。','本例出租车票未列旅客身份，不作为进项抵扣凭证。'],
+ ['16','支付会议场地费','会务服务专票、会议通知及签到表','栖湖会务公司','费用报销单','会议服务费',1,2000,6,6602,1002,-2120,'召开供应链季度协调会，12 人签到。取得会场及设备服务专票，未含餐费。','按会务服务费确认管理费用，单列可抵扣进项并向服务商转账。','留存会议通知、签到记录和发票。'],
+ ['26','计提工会经费','工资结算表、经费计提计算单','公司工会','经费计提单','工会经费',1,770,0,6602,221103,0,'本例按现金工资总额 38,500 元的 2% 计提工会经费。','借记管理费用的工会经费明细，贷记应付职工薪酬的工会经费明细。','次日拨付，计提时不产生银行流水。'],
+ ['27','拨付工会经费','工会经费收入专用收据、银行付款回单','公司工会','付款单','拨付工会经费',1,770,0,221103,1002,-770,'根据经费拨缴通知，将已计提的 770 元拨至工会账户。','核对专用收据后冲销应付工会经费，银行转账。','与计提单勾稽，支付时不重复列支。'],
+ ['17','支付业务招待费','餐饮普通发票、招待审批单','禾庭餐饮公司','费用报销单','业务招待餐费',1,888,0,6602,1002,-888,'因洽谈区域经销业务，审批接待客户一行，餐饮合计 888 元。','凭审批单、餐饮普票入管理费用，全额列支，不抵扣进项。','另存年度纳税调整资料，本月不直接调增会计利润。'],
+ ['19','支付广告宣传费','广告服务专票、投放验收记录','云桥传媒公司','费用报销单','广告投放服务',1,3000,6,6601,1002,-3180,'打印机新品推广投放完成，按验收单一次结清。','借记销售费用下的广告费，专票税额单列，贷记银行存款。','本月投放完毕，无待摊余额。'],
+ ['21','缴纳行政罚款','行政处罚决定书、非税收入缴款凭证','行政罚没收入模拟专户','罚款缴纳单','行政罚款',1,500,0,6711,1002,-500,'因门店未规范公示价格收到模拟行政处罚决定，按期缴纳罚款 500 元。','核对决定书文号和缴款码，计入营业外支出下的罚款支出。','行政罚款留待年度汇算调增。不得按采购发票抵扣。'],
+ ['22','公益性捐赠','公益事业捐赠电子票据、捐赠审批单','青禾公益基金会','公益捐赠单','助学捐赠',1,2000,0,6711,1002,-2000,'向案例设定具备公益性捐赠税前扣除资格的基金会转账，定向资助困难学生。','核对基金会、用途及公益票据，按 2,000 元计入营业外支出下的捐赠支出。','留存资格及票据资料，年度汇算时核对扣除限额。'],
+ ['15','北京出差 · 差旅费报销','审批单 CL06、机票、铁路客票、出租车票、住宿普票','周可安','差旅费报销单','北京差旅费',1,2706,0,6602,1002,-2706,'周可安 6 月 11 日至 13 日赴北京洽谈。飞机去、高铁回，住宿两晚，按自然日补助 100 元，无预借款。','逐张查看票据并录入报销单。机票和铁路客票按票面税额抵扣，其余按案例全额列费。','补助不另开发票。审核后将全额报销款转给员工，差旅费需扣除可抵扣进项。'],
+ ['30','国债半年付息到账','国债持仓证明、付息通知、银行收款回单','国债兑付模拟专户','利息收款单','国债利息',1,1200,0,1002,6111,1200,'原持有 2025 年 6 月发行的记账式附息国债，面值 100,000 元，年息 2.4%，每半年付息一次。','上半年应收利息 1,200 元。冲销 1 至 5 月已计提的 1,000 元，本月确认投资收益 200 元。','本金继续持有。企业所得税预缴按本年累计国债免税利息 1,200 元填列。'],
+ ['30','计提本月借款利息','短期借款合同、利息计算单','石金银行南京教学支行','利息计提单','借款利息',1,300,0,6603,2231,0,'流动资金贷款本金 100,000 元，合同年利率 3.6%，按月计息，每季末月付息。','计提六月借款利息，月息按本金乘年率除以 12。','四、五月已计提 600 元，计提后应付利息共 900 元。'],
+ ['30','支付第二季度借款利息','贷款扣息通知、银行付款回单','石金银行南京教学支行','利息付款单','二季度贷款利息',1,900,0,2231,1002,-900,'石金银行扣收 4 至 6 月贷款利息，本金未归还。','凭扣息通知核销应付利息 900 元，不再重复计入财务费用。','按合同每年 3、6、9、12 月支付，季度末应付利息清零。'],
+ ['30','收到二季度存款利息','活期存款结息清单、银行收款回单','石金银行南京教学支行','利息收款单','存款利息',1,180,0,1002,6603,180,'按约定每季末月结息，银行提供的计息积数为 32,400,000 元日，年利率 0.20%，年基数 360 天。','按积数乘年率除以 360 复算。借记银行存款，贷记财务费用的利息收入明细。','本季未提前计提存款利息，不作商品销售处理。']
+];
+const extraCash={},addQuarter=()=>{
+ Object.assign(accounts,{1132:'应收利息',1501:'债权投资－国债',2001:'短期借款',2231:'应付利息',221103:'应付职工薪酬－工会经费',6111:'投资收益',6603:'财务费用',6711:'营业外支出'});
+ Object.assign(opening,{1122:56500,2202:-45200,1132:1000,1501:100000,2001:-100000,2231:-600,4104:r(opening[4104]-400)});
+ quarterData.forEach(([day,title,source,party,kind,item,q,p,rate,dr,cr,cash,start,act,check],j)=>{
+ slips.push([day,title,source,party,start]);spec.push([kind,item,q,p,rate,dr,cr]);addedNotes.push([title,start,act,check]);if(cash)extraCash[j+35]=cash
+ });
+};
+const auxNames={1122:['东港书店','瑞安办公设备公司','明远教育科技公司','映河文具公司','新橙图文公司'],2202:['林达家具厂','青山家具厂','星澜办公设备公司','春禾纸品公司'],6601:['广告费','其他销售费用'],6602:['办公费','交通费','会议费','工会经费','业务招待费','差旅费','系统服务费','职工福利','工资','单位社保','折旧费','保洁费','其他管理费用'],6603:['借款利息','存款利息'],6711:['行政罚款','公益性捐赠']};
+const expenseAt={10:'系统服务费',11:'职工福利',26:'工资',27:'单位社保',30:'折旧费',31:'保洁费',36:'办公费',37:'交通费',38:'会议费',39:'工会经费',41:'业务招待费',42:'广告费',43:'行政罚款',44:'公益性捐赠',45:'差旅费',47:'借款利息',49:'存款利息'};
+function projectFor(i,k){return [1122,2202].includes(+k)?slips[i]?.[3]||'':auxNames[k]?expenseAt[i]||'':''}
+function extraLines(i,g){
+ if(i===45)return [[6602,r(g-135)],[inn,135],[1002,0,g]];
+ if(i===46)return [[1002,g],[1132,0,1000],[6111,0,r(g-1000)]]
+}
+const otherCodes=[6601,6603,6711,6111];
+const expenseBill=i=>[35,36,38,41,42].includes(i);
+const discount=i=>i===35?5000:i===16?1600:0;
+const faceRate=i=>i===31?1:i===41?6:spec[i][4];
+const ticketBase=i=>i===31?990.1:i===41?837.74:tx[i].base;
+const ticketTax=i=>i===31?9.9:i===41?50.26:tx[i].tax;
+
+// 纸质与电子附件均为练习样张，不生成可用于真实查验的号码或二维码。
+function proof(title,issuer,date,ref,rows,amount,style=''){
+ return '<article class="proof '+style+'"><div class="proofTop"><strong>'+issuer+'</strong><span>教学模拟 · 禁止报销</span></div><h2>'+title+'</h2><div class="proofTop"><span>单据号　SIM-'+ref+'</span><span>2026-06-'+date+'</span></div>'+table(['项目','记录'],rows.map(([k,v])=>'<tr><th>'+k+'</th><td>'+v+'</td></tr>').join(''))+'<div class="proofSum">人民币　'+upper(amount)+'　　¥ '+fmt(amount)+'</div><div class="proofTop"><small>'+company+'　·　财税教学专用</small><em>模拟联</em></div></article>'
+}
+function cab(trip){
+ return proof('出租汽车发票（模拟）',trip?'北京星途出租汽车公司':'南京宁和出租汽车公司',trip?'11':'14',trip?'TAXI-BJ0611':'TAXI-NJ0614',[
+ ['车号 / 司机号',trip?'京·示范 06　/　SIM-860':'苏·示范 03　/　SIM-211'],
+ ['上车时间',trip?'10:12':'08:35'],['下车时间',trip?'10:59':'09:24'],['区间',trip?'首都机场 → 北辰商务酒店':'公司 → 开户行 → 江北仓库'],['里程 / 等候',trip?'25.6 公里　/　6 分钟':'28.2 公里　/　5 分钟'],['车费 / 其他',trip?'85.00　/　0.00':'90.00　/　0.00'],['支付方式','扫码支付　·　不记名客票']
+ ],trip?85:90,'taxi')
+}
+function basicTicket(j){
+ const buyer=company+'　SIM-3201-CC06',traveler='周可安　'+staff[3].id;
+ if(j===0)return proof('电子发票（航空运输电子客票行程单）','云际航空 · 国内运输','11','AIR-0611-032',[
+ ['旅客 / 证件',traveler],['购买方',buyer],['航段','南京禄口 NKG　→　北京首都 PEK'],['航班 / 舱位','SJ 航空教学班 0611　·　经济舱 Y'],['起飞 / 到达','06 月 11 日　07:35 — 09:45'],['票价 / 燃油附加','1,040.00　/　50.00（含税）'],['民航发展基金','50.00（不计税）'],['金额 / 税率 / 税额','1,000.00　/　9%　/　90.00'],['电子客票号','SIM-781-20260611　已乘机']],1140,'air')
+ if(j===1)return proof('电子发票（铁路电子客票）','华东铁路客运 · 教学联','13','RAIL-0613-019',[
+ ['旅客 / 证件',traveler],['购买方',buyer],['乘车区间','北京南　　G·模拟 613　　南京南'],['开车时间','2026 年 06 月 13 日 15:08 开'],['席别 / 座位','二等座　07 车 09D　·　已乘车'],['不含税金额','500.00'],['税率 / 税额','9%　/　45.00'],['电子客票号','SIM-R-260613-07D']],545,'rail')
+ if(j===2)return cab(true);
+ if(j===3)return proof('电子发票（普通发票）','北京北辰商务酒店','13','HOTEL-0613-031',[
+ ['购买方',buyer],['入住人','周可安　·　标准间 1 间'],['入住 / 退房','06 月 11 日至 06 月 13 日'],['项目','住宿服务　2 晚 × 300.00 元（未税）'],['金额 / 税率 / 税额','600.00　/　6%　/　36.00'],['结算方式','旅客垫付　·　已结清']],636,'hotel')
+ return proof('出差审批单','行政部 · 差旅事项','09','CL06-APP',[
+ ['申请人','周可安　行政部'],['事由',tripReasons],['日期及地点','6 月 11 日至 13 日，南京往返北京，3 天 2 晚'],['标准','经济舱 / 二等座，住宿不超过 350 元每晚'],['出差补助','按自然日每人每天 100 元，无接待方供餐'],['审批','陈予宁　已同意　·　未预借款']],0)
+}
+const proofMap={
+ 39:['工会经费计提计算单','财务部','计提基数　38,500.00 元　·　费率 2%','本月计提，次日拨付'],
+ 40:['工会经费收入专用收据','澄川商贸工会委员会','拨缴单位　'+company,'2026 年 6 月工会经费　·　银行转账'],
+ 43:['行政处罚决定及非税收入缴款联','模拟市场监督管理部门','决定文号　市监教学罚〔2026〕06 号','事由　价格公示不规范　·　项目　行政罚没收入'],
+ 44:['公益事业捐赠电子票据','青禾公益基金会','捐赠人　'+company,'项目　助学计划　·　货币捐赠　·　非经营性收款'],
+ 46:['国债持仓及付息通知单','石金银行 · 债券托管部','债券　模拟附息国债 2025-06　面值 100,000.00 元','票息 2.4%　半年付息　计息期 2026.01.01 至 06.30'],
+ 47:['短期借款利息计算单','财务部','合同 SJ-DK-2026-01　本金 100,000.00 元','年率 3.6%　按月计息　按季付息　6 月计提'],
+ 48:['贷款扣息通知单','石金银行 · 南京教学支行','合同 SJ-DK-2026-01　计息期 04.01 至 06.30','本金 100,000.00 元　月利率 0.3%　共三个月'],
+ 49:['人民币活期存款结息清单','石金银行 · 南京教学支行','存款账号 SJ-CC-001　计息积数 32,400,000 元日','二季度　年利率 0.20%　按 360 天折算']
+};
+function quarterProof(i){
+ if(i===37)return cab(false);
+ if(i===45)return travelTicket(ticketIndex);
+ const [title,issuer,a,b]=proofMap[i];
+ return proof(title,issuer,slips[i][0],'CC-'+pad(rank(i)+1),[['经办单位',company],['业务信息',a],['明细',b],['用途',slips[i][1]],['关联凭证',vn(i)],['经办 / 复核','沈知夏　/　蒋禾']],tx[i].gross)
+}
+let ticketIndex=4;
+const tripFields=[['plane','机票含基金',1140],['rail','铁路客票',545],['taxi','出租车费',85],['hotel','住宿费',636],['days','补助天数',3],['daily','每天补助',100],['allowance','补助合计',300],['input','抵扣进项',135],['expense','差旅费用',2571],['total','应付报销款',2706]];
+const ticketNames=['航空行程单','铁路电子客票','出租车票','住宿发票','出差审批单'];
+function tripForm(sample=false){
+ const t=sample?Object.fromEntries(tripFields.map(([k,n,v])=>[k,v])):state.trip,locked=sample||state.v[45]?.posted||frozen();
+ return '<div class="claim"><div class="paperTitle"><span>差旅费报销单</span></div><div class="meta"><span>'+company+'</span><span>CL06　2026 年 06 月 15 日</span></div><p>行政部　周可安　｜　南京 → 北京 → 南京　｜　06 月 11 日至 13 日</p><p>出差事由　'+tripReasons+'</p>'+table(['项目','依据','数量或金额'],tripFields.map(([k,n,v],j)=>'<tr><td>'+n+'</td><td>'+['经济舱，含燃油及基金','二等座','机场至酒店','两晚','首尾两日均计入','按公司标准','天数 × 每日标准','机票与铁路票列明税额','应付额扣除可抵扣税额','交通、住宿及补助总额'][j]+'</td><td class="edit">'+(sample?fmt(v):input('trip.'+k,t[k],n,'inputmode="decimal" maxlength="12" '+(locked?'disabled':'')))+'</td></tr>').join(''),'compact')+'<p>预借款　0.00 元　　票据 4 张　　审批附件 1 张</p><p>报销人　周可安　　复核　蒋禾　　审批　陈予宁　　出纳　沈知夏</p></div>'
+}
+function tripPage(){
+ const v=state.v[45],locked=v?.posted||frozen();
+ return head('差旅报销',b('flow:45','业务说明')+b('bill:45','付款回单')+print+(locked?b('v:45','查看凭证'):b('tripSave','复核保存','line')+primary('tripPost','生成凭证')))+
+ '<div class="expenseGrid">'+wrap(tripForm(),'tax pad')+wrap('<div class="bar">'+ticketNames.map((n,i)=>b('ticket:'+i,n,i===ticketIndex?'line':'')).join('')+'</div>'+travelTicket(ticketIndex),'side')+'</div>'
+}
+function verifyTrip(post){
+ if(frozen()||state.v[45]?.posted)return say('请先解除相关账簿锁定');
+ const rated=markQuiet('trip_45');
+ const bad=tripFields.filter(([k,n,v])=>!good(state.trip[k])||num(state.trip[k])!==v);
+ if(bad.length&&rated?.complete)return openGrade('trip_45');
+ if(bad.length)return show('请复核差旅报销单',hint('请核对'+bad.map(x=>x[1]).join('、'),true));
+ state.docs[45]={...original(45),p:String(num(state.trip.total)),clerk:'周可安'};save();
+ if(post)replaceVoucher(45,fromBill(45,state.docs[45]));else{say('已复核，差旅报销单已写入单据簿');markAfterSave(['trip_45'])}
+}
+
+
+
+// 2026年6月扩展账套。五名员工及证件均为合成数据。
+Object.assign(accounts,{2203:'合同负债－预收货款',221102:'应付职工薪酬－单位社保',222108:'应交税费－代扣个人所得税',2241:'其他应付款－个人社保'});
+const people=[
+ ['陈予宁','老板（任职经理）',13000,13000,0,2],['沈知夏','出纳',6500,6500,0,2],['蒋禾','会计',8000,8000,1000,2],
+ ['周可安','普通员工 1（行政）',6000,6000,0,2],['林沐青','普通员工 2（人事）',5000,5500,0,2]
+];
+const insRates=[['养老保险',16,8],['医疗保险',8,2],['失业保险',0.5,0.5],['工伤保险',0.2,0],['生育保险',0.8,0]];
+const sumMoney=a=>r(a.reduce((n,x)=>n+x,0));
+function pitDue(x){const [,rate,quick]=[[36000,.03,0],[144000,.1,2520],[300000,.2,16920],[420000,.25,31920],[660000,.3,52920],[960000,.35,85920],[Infinity,.45,181920]].find(([cap])=>x<=cap);return r(Math.max(0,x)*rate-quick)}
+const staff=people.map(([name,job,pay,base,extra,gifts],i)=>{
+ const id='SIM3201X2026060'+pad(i+1),gift=gifts*226,person=sumMoney(insRates.map(z=>r(base*z[2]/100))),unit=sumMoney(insRates.map(z=>r(base*z[1]/100)));
+ const prev=pitDue(5*(pay-person-extra-5000)),taxable=Math.max(0,r(6*(pay-person-extra-5000)+gift)),pit=r(pitDue(taxable)-prev),net=r(pay-person-pit);
+ return {name,job,pay,base,extra,gifts,id,gift,person,unit,prev,taxable,pit,net,income:pay+gift}
+});
+const totalPay=k=>sumMoney(staff.map(x=>x[k]));
+const netPay=totalPay('net'),pitTotal=totalPay('pit'),personal=totalPay('person'),employer=totalPay('unit'),insTotal=r(personal+employer);
+const printer='P2 激光打印机',paper='A4 复印纸',makerP='星澜办公设备公司',makerA='江川纸业公司',campus='明远教育科技公司',desk='和安设计公司',station='映河文具公司',shop='个人顾客',payOffice='管理部门';
+const extraBiz=[
+ ['23','赊购打印机','CG03 采购合同、专票、验收单',makerP,'采购入库单',printer,40,1000,13,1405,2202,'验收 40 台，每台不含税 1,000 元，货款挂账。','登记打印机入库和可抵扣进项，按含税总额确认应付。','6 月 26 日结清 CG03。'],
+ ['23','购入复印纸','CG04 采购合同、专票、入库单',makerA,'采购入库单',paper,200,100,13,1405,1002,'验收 200 箱，每箱不含税 100 元，当日付清。','按采购专票登记库存和进项，核对转账回单。','保留原蓝字发票，次日发现其中 10 箱破损。'],
+ ['23','预售打印机 · 收预付款','YS01 预售合同、预收回单',campus,'预收单','打印机预付款',1,10000,0,1002,2203,'订购 20 台，每台不含税 1,600 元，合同总价 36,160 元。先收 10,000 元，余款交付后收取。','凭回单记入合同负债，尚未交货、未开票，无库存变动。','本期合同价款 32,000 元，发货时不重复统计合同。'],
+ ['24','采购退货 · 收到退款','CG04 变更单、红字专票、退库单',makerA,'采购退货单',paper,10,100,13,1002,1405,'退回破损复印纸 10 箱，供应商开具红字专票并全额退款。','按正数填退库单，冲减库存和进项。按案例在确认抵扣前取得红票。','合同书面调整为 190 箱，净价款 19,000 元。'],
+ ['24','复印纸九折销售','XS02 折扣合同、出库单、专票',desk,'销售出库单',paper,100,144,13,1002,6001,'交货 100 箱，标价每箱 160 元，同票列明九折，折扣额 1,600 元。','按折后不含税单价 144 元填出库单，按净额确认收入。客户当日转账。','合同列明折后价款 14,400 元，票面商品和折扣分两行。'],
+ ['24','打印机门店零售','零售汇总表、普通发票',shop,'零售汇总单',printer,5,1808,13,1002,6001,'门店销售 5 台，含税单价 1,808 元，当日款项到账。','按含税单价填单，换算不含税收入。无书面合同。','次日有 1 台原价退货，保留本次发票。'],
+ ['25','预售交货 · 全额开票','YS01 签收单、专票、发货单',campus,'销售出库单',printer,20,1600,13,1122,6001,'交付 20 台并取得签收单，按全部价款开具专票。','冲销合同负债 10,000 元，余额挂应收，按全额确认收入和销项。','应收尾款 26,160 元，原预收款没有重复入账。'],
+ ['25','预售结算 · 收尾款','YS01 银行回单',campus,'收款单','预售尾款',1,26160,0,1002,1122,'客户签收后支付剩余货款，核对银行入账通知。','凭回单核销应收，不再确认收入或开票。','预付款与尾款合计 36,160 元，YS01 结清。'],
+ ['25','零售退货 · 原路退款','红字普通发票、退货入库单',shop,'销售退货单',printer,1,1808,13,6001,1002,'顾客将 24 日购买的 1 台打印机退回，验收入库后原路退款。','填正数退货单，按红票冲减收入和销项，银行退回含税金额。','本批净售 4 台。'],
+ ['25','复印纸批发赊销','XS03 合同、出库单、专票',station,'销售出库单',paper,50,150,13,1122,6001,'交付 50 箱，未税单价 150 元，约定次日收款。','按签收记录确认收入及销项，含税价挂账。','登记 XS03 未税合同价 7,500 元。'],
+ ['26','结清打印机货款','CG03 付款回单',makerP,'付款单','打印机货款',1,45200,0,2202,1002,'核对 23 日采购合同与验收单，应付 45,200 元。','办理全额转账，核销供应商往来。','不重复入库或抵扣。'],
+ ['26','收回复印纸货款','XS03 收款回单',station,'收款单','复印纸货款',1,8475,0,1002,1122,'收到 25 日文具公司货款。','凭到账回单冲减应收。','复印纸赊销款已结清。'],
+ ['26','门店预订 · 收订金','YD02 预订单、收款回单',shop,'预收单','订金',1,5000,0,1002,2203,'个人顾客预订办公椅 50 把，口头约定每把含税 339 元，先收可退订金 5,000 元。','填预收单，货物尚未交付，未开票，不确认销售。','本单只登记门店内部预约信息。'],
+ ['26','撤销预订 · 全额退款','YD02 取消记录、退款回单',shop,'退款单','退还订金',1,5000,0,2203,1002,'顾客当日取消预订，原路退还全部订金。','核销合同负债，不开红票，不办理退库。','核对两笔资金方向，合同负债余额为零。'],
+ ['26','计提管理人员工资','工资明细表、考勤汇总表',payOffice,'薪酬计提单','应发现金工资',1,38500,0,6602,2211,'核对五人本月工资、参保档案和 23 日非现金福利。','按现金应发工资计提，茶具福利已单独记账，计税时合并。','打开薪酬管理，计算各人社保、个税与实发金额。'],
+ ['26','计提单位社保','参保名册、单位社保计算表',payOffice,'社保计提单','单位负担社保',1,employer,0,6602,221102,'核对五位职工参保基数及五项费率。','将单位承担的社保费计入管理费用及应付职工薪酬。','个人部分从工资代扣，不重复计入费用。'],
+ ['27','代发工资并代扣个税社保','工资表、银行批量代发回单','职工工资代发专户','工资发放单','实发工资',1,netPay,0,2211,1002,'根据工资表代扣个人社保和工资薪金个税，余款由石金银行批量代发。','借记应发工资，贷记银行实发、代扣个税和个人社保。','实发加两项代扣等于 38,500 元。个税留待次月缴纳。'],
+ ['28','缴纳当月社保','社保缴费清单、银行回单','社保征收模拟专户','社保缴费单','社保合计',1,insTotal,0,221102,1002,'核对单位和个人部分，按本月缴费清单办理扣款。','核销单位社保与个人代扣两项负债，银行按合计金额付款。','社保费申报练习重演本次核定，不二次扣款。']
+];
+const addedNotes=extraBiz.map(([day,name,src,party,kind,item,q,p,rate,dr,cr,a,b,c])=>[name,a,b,c]);
+slips.splice(12,1,...extraBiz.map(v=>[v[0],v[1],v[2],v[3],v[11]]));
+spec.splice(12,1,...extraBiz.map(v=>v.slice(4,11)));
+const priorPit=sumMoney(staff.map(x=>r(x.prev-pitDue(4*(x.pay-x.person-x.extra-5000)))));
+const taxOffice='南京税费征收模拟专户';
+const oldTaxes=[
+ ['缴纳上月增值税',9600,222102,'核对 5 月增值税申报表，应纳税额 9,600 元。'],
+ ['缴纳上月附加税费',1152,222103,'核对 5 月城建税 672 元、教育费附加 288 元和地方教育附加 192 元。'],
+ ['缴纳上月代扣个税',priorPit,222108,'核对 5 月五名员工的工资薪金扣缴明细与个税回执。']
+];
+oldTaxes.forEach(([name,money,code,detail],j)=>{
+ slips.push(['01',name,'5 月申报记录、电子缴款书、银行扣款回单',taxOffice,detail]);
+ spec.push(['税费缴款单',name,1,money,0,code,1002]);
+ addedNotes.push([name,detail,'按已申报金额办理三方协议模拟扣款。借记对应期初税费负债，贷记银行存款。','本次冲销 5 月余额，不重复计提费用或计入 6 月税款。'])
+});
+Object.assign(opening,{222102:-9600,222103:-672,222104:-288,222105:-192,222108:-priorPit,4104:r(-108708.86+10752+priorPit)});
+policies[1][1]='期初银行存款 300,000 元，应收 56,500 元，应付 45,200 元（含下月结算的应收、应付各 11,300 元），债权投资 100,000 元，应收利息 1,000 元，短期借款 100,000 元，应付利息 600 元，固定资产原值 120,000 元，累计折旧 20,000 元。5 月未交增值税 9,600 元，城建税 672 元，教育费附加 288 元，地方教育附加 192 元，代扣个税 '+fmt(priorPit)+' 元。季度印花税 150 元待季末申报。';
+addQuarter();
+const order=[32,33,34,...Array.from({length:32},(_,i)=>i),...quarterData.map((_,j)=>j+35)].sort((a,b)=>slips[a][0].localeCompare(slips[b][0])),rank=i=>order.indexOf(+i)<0?+i:order.indexOf(+i);
+const N=slips.length,closeLast=N+4;
+const isRed=i=>[6,15,20].includes(i);
+const sales=[4,5,6,9,16,17,18,20,21],buys=[2,3,10,12,13,15,31,35,36,38,41,42],invoices=[...sales,...buys].sort((a,b)=>rank(a)-rank(b)),ordinary=[5,9,17,20,31,41];
+const invNo=i=>'SIM-FP-2606-'+pad(rank(i)+1),blueRef={6:4,15:13,20:17};
+const unitFor=i=>spec[i][1]===printer?'台':spec[i][1]===paper?'箱':i===11?'套':i===36?'包':spec[i][1].startsWith('C1')?'把':'项';
+const stockData=[['C1 办公椅','把',200,1000,0,900,20,320,192.5,169400,61600],[printer,'台',0,60,0,25,1,36,1000,24000,36000],[paper,'箱',0,200,10,150,0,40,100,15000,4000]];
+policies[0][1]=policies[0][1].replace('办公椅批发及零售','办公家具、打印设备和办公耗材批发及零售，经营门店零售、企业赊销及预售');
+policies[4][1]='本月计税合同为 CG01 至 CG05、XS01 至 XS03 和 YS01。买卖双方单列增值税，按折后和书面变更后未税价款计税。门店零售、取消的个人预约不计入。4—5 月计税金额 500,000 元，已提 150 元。按万分之三计征。';
+policies[6][1]='不适用减免。五名职工本月发薪，个税与社保申报使用模拟证件和课堂参数。各表按分取整，均不连接真实系统。';
+policies.push(['薪酬资料','工资表、签收表和银行代发回单为工资原始凭证。茶具按每套 226 元的案例公允价值计入个人当月非现金所得。社保按课堂费率，未设置公积金及其他扣款。']);
+slips[31][4]='清源保洁公司开具普通发票，票面征收率 1%，价税合计 1,000 元。本例全额计入费用，银行支付。';
+policies[3][1]='商品及办公用品 13%，系统、会务和广告服务专票 6%，实名航空、铁路电子客票按所列税额抵扣。普通餐饮、住宿及不记名出租车票按本例不抵扣。无期初留抵。附加 7%、3%、2%。';
+policies[5][1]='1—5 月累计利润 235,441.14 元（含已计提国债利息 1,000 元），一季度预缴 45,000 元。上半年国债免税利息 1,200 元。累计实际利润按累计利润扣除该项免税收入计算，税率 25%。年度汇算另行处理罚款、招待费、广告费、工会经费和捐赠等项目。';
+policies.push(['季度结息','国债按半年付息，2025 年 6 月发行，年利率 2.4%。石金银行短期借款按月计息、每季度末月扣息。存款按季度计息积数与结息单复核。'],['差旅政策','北京出差限经济舱及高铁二等座，每晚住宿限额 350 元，每个自然日补助 100 元。凭审批单及真实业务情景的模拟票据报销。']);
+load();
+
+function upper(n){
+ const val=Math.round(Math.abs(n)*100),z='零壹贰叁肆伍陆柒捌玖',integer=Math.floor(val/100);
+ let t='',zero=false;for(const [i,v] of [Math.floor(integer/1e8),Math.floor(integer/1e4)%1e4,integer%1e4].entries()){
+ if(!v){if(t)zero=true;continue}
+ for(let j=3;j>=0;j--){const a=Math.floor(v/10**j)%10;if(!a){if(t)zero=true;continue}
+ if(zero)t+='零';zero=false;t+=z[a]+['','拾','佰','仟'][j]}
+ t+=['亿','万',''][i]
+ }
+ const j=Math.floor(val/10)%10,f=val%10;
+ return (t||'零')+'元'+(j?z[j]+'角':f&&t?'零':'')+(f?z[f]+'分':j?'':'整')
+}
+function grid(n,header=false){
+ const s=header?'亿千百十万千百十元角分':n?String(Math.round(num(n)*100)).padStart(11,' '):' '.repeat(11);
+ return '<div class="grid">'+[...s.slice(-11)].map(t=>'<i>'+t+'</i>').join('')+'</div>'
+}
+const stockLabels=['结转销售成本','计提附加税费及印花税','转出未交增值税','计提企业所得税','结转本期损益'];
+const label=i=>i<N?slips[i][1]:stockLabels[i-N]||'自制凭证';
+function journal(){
+ const i=current,v=state.v[i]??=voucher(i,[],'',i<N?original(i).date:'2026-06-30'),locked=v.posted,dis=locked?'disabled':'';
+ const s=slips[i],d=state.docs[i],k='v.'+i+'.';
+ const amountCell=(x,a,j)=>'<td class="amount"><div id="g'+j+a+'">'+grid(x[a])+'</div>'+input(k+'rows.'+j+'.'+a,x[a],(a==='d'?'借方':'贷方')+'金额 '+(j+1),'inputmode="decimal" maxlength="14" '+dis)+'</td>';
+ const rows=v.rows.map((x,j)=>{
+ const path=k+'rows.'+j+'.';
+ return '<tr><td style="position:relative">'+(j+1)+(locked?'':b('del:'+j,'×','erase'))+'</td><td>'+input(path+'summary',x.summary,'摘要 '+(j+1),dis+' placeholder="'+(j?'':'录入摘要')+'"')+'</td><td><select data-path="'+path+'code" aria-label="会计科目 '+(j+1)+'" '+dis+'>'+opt('',j?'':'选择会计科目',x.code)+Object.entries(accounts).map(([a,t])=>opt(a,a+'　'+t,x.code)).join('')+'</select>'+auxSelect(i,x,j,locked)+'</td>'+amountCell(x,'d',j)+amountCell(x,'c',j)+'</tr>'}).join('');
+ const tools=b('new','新增','',11)+print+(locked?b('unpost','取消过账','line'):b('savev','保存凭证','line',12)+primary('post','审核过账',14));
+ return head('凭证录入 '+badge(i),tools)+wrap('<div class="bar"><span>凭证切换</span><select id="vPick" aria-label="切换凭证">'+[...new Set([...slips.keys(),...Object.keys(state.v).map(Number)])].sort((a,b)=>rank(a)-rank(b)).map(j=>opt(j,vn(j)+'　'+label(j),i)).join('')+'</select>'+b('prev','上一张')+b('next','下一张')+'<div class="stretch"></div>'+(s?b('src:'+i,'查看原单','',0)+b('doc:'+i,d?.saved?'查看业务单':'填制业务单','line'):b('p:2','凭证管理'))+'</div>')+
+ wrap('<div class="paperTitle"><span>记账凭证</span></div><div class="meta"><span>核算单位　'+company+'</span><label>日期　'+input(k+'date',v.date,'凭证日期','type="date" min="2026-06-01" max="2026-06-30" '+dis)+'</label><strong>记字　第 '+pad(rank(i)+1)+' 号</strong><label>附单据 '+input(k+'attach',v.attach,'附件张数','style="width:48px" '+dis)+' 张</label></div>'+
+ scroll('<table class="book"><colgroup><col style="width:38px"><col style="width:23%"><col><col style="width:23%"><col style="width:23%"></colgroup><thead><tr><th>行</th><th>摘　要</th><th>会计科目</th><th>借方金额'+grid(0,true)+'</th><th>贷方金额'+grid(0,true)+'</th></tr></thead><tbody>'+rows+'</tbody><tfoot id="totals"></tfoot></table>')+
+ '<div class="sig"><span>会计主管　________</span><span>记账　'+(locked?'已记账':'________')+'</span><span>审核　'+(locked?'模拟复核员':'________')+'</span><label>制单　'+input(k+'maker',v.maker,'制单人','style="width:105px" '+dis)+'</label></div><div class="foot noPrint"><div class="actions">'+(locked?tag('凭证已锁定',true):b('addrow','增行','',11)+b('balance','补齐差额')+(s?b('template','套用分录模板'):'') )+'</div><span id="diff"></span></div>'+bankStrip(i),'journal')+
+ (s?wrap('<div class="srcIcon">'+ic(0)+'</div><div><strong>'+no(i)+'　'+s[2]+'</strong>　<span class="muted">06-'+s[0]+'　'+s[3]+'</span><p>'+s[4]+'</p></div><div class="actions">'+(invoices.includes(i)?link('invoice:'+i,'查看发票'):'')+(i===45?link('p:19','差旅报销'):'')+link('flow:'+i,'业务说明')+(d?.saved&&!locked?b('generate:'+i,'从单据制证','line'):link('src:'+i,'查看原始凭证'))+'</div>','source'):hint('本张为'+label(i)+'。可在凭证管理中查询，审核过账后记入总账及明细账。'))
+}
+function totals(){
+ const v=state.v[current],[d,c]=sums(v),diff=r(d-c);
+ $('totals').innerHTML='<tr class="sum"><td class="capital" colspan="3">合计（大写）　'+upper(d)+'</td><td>'+grid(d)+'</td><td>'+grid(c)+'</td></tr>';
+ $('diff').innerHTML='<strong>借　'+fmt(d)+'　　贷　'+fmt(c)+'</strong>　'+(diff?tag((diff>0?'贷方':'借方')+'差额 '+fmt(Math.abs(diff))):tag('借贷平衡',1))
+}
+function vouchers(){
+ const list=Object.entries(state.v).sort((a,b)=>rank(a[0])-rank(b[0])).filter(([i,v])=>!status||(status==='posted'?v.posted:status==='draft'?!v.saved:!v.posted&&v.saved));
+ return head('凭证管理',print+b('new','新增凭证','blue',11))+wrap('<div class="bar"><span>会计期间　2026-06</span><select id="status">'+options({'':'全部状态',draft:'草稿',saved:'未过账',posted:'已过账'},status)+'</select><div class="stretch"></div><span>已过账 '+posted().length+' 张</span></div>'+table(['日期','凭证字号','摘要','借方合计','贷方合计','制单人','状态','操作'],list.map(([i,v])=>'<tr><td>'+esc(v.date)+'</td><td>'+link('v:'+i,vn(+i))+'</td><td>'+esc(v.rows.find(x=>x.summary)?.summary||label(+i))+'</td>'+sums(v).map(amt).join('')+'<td>'+esc(v.maker)+'</td><td>'+badge(i)+'</td><td>'+link('v:'+i,v.posted?'查看':'编辑')+(v.posted?link('unpost:'+i,'取消过账'):v.saved?link('post:'+i,'审核过账'):'')+'</td></tr>').join(''))+(!list.length?empty('当前没有符合条件的凭证'):''))
+}
+function ledger(){
+ const a=books(),sum=Array(6).fill(0);
+ const rows=Object.entries(a).filter(([k,v])=>v.begin||v.d||v.c).map(([k,v])=>{
+ const vals=[Math.max(v.begin,0),Math.max(-v.begin,0),v.d,v.c,Math.max(v.end,0),Math.max(-v.end,0)];
+ vals.forEach((x,i)=>sum[i]=r(sum[i]+x));
+ return '<tr><td>'+k+'</td><td>'+link('detail:'+k,accounts[k])+'</td>'+vals.map(amt).join('')+'</tr>'}).join('');
+ return head('科目余额表',b('p:17','期初二级余额')+b('p:18','项目核算')+b('p:4','明细账')+print)+wrap('<div class="bar"><b>'+company+'</b>　2026 年 6 月<div class="stretch"></div>'+tag('已过账 '+posted().length+' 张',1)+'<span>单位　元</span></div>'+scroll('<table><thead><tr><th rowspan="2">科目编码</th><th rowspan="2">科目名称</th>'+['期初余额','本期发生额','期末余额'].map(t=>'<th colspan="2" style="text-align:center">'+t+'</th>').join('')+'</tr><tr>'+('<th>借方</th><th>贷方</th>').repeat(3)+'</tr></thead><tbody>'+rows+'</tbody><tfoot><tr><td colspan="2">合计</td>'+sum.map(amt).join('')+'</tr></tfoot></table>')+'<div class="bar">'+tag(sum[2]===sum[3]&&sum[4]===sum[5]?'试算平衡':'账务异常',sum[4]===sum[5])+'点击科目名称可联查凭证。</div>')
+}
+function detailPage(){
+ let bal=opening[detail]||0,rows='';
+ const side=()=>'<td>'+(bal>0?'借':bal<0?'贷':'平')+'</td>'+amt(Math.abs(bal));
+ rows='<tr><td>06-01</td><td></td><td>期初余额</td><td></td><td></td>'+side()+'</tr>';
+ for(const [i,v] of posted())for(const x of v.rows)if(+x.code===+detail){
+ bal=r(bal+num(x.d)-num(x.c));rows+='<tr><td>'+v.date.slice(5)+'</td><td>'+link('v:'+i,vn(+i))+'</td><td>'+esc(x.summary)+'</td>'+amt(x.d)+amt(x.c)+side()+'</tr>'}
+ const a=books()[detail];
+ return head('明细账',(auxNames[detail]?b('aux:'+detail+':-1','按项目查询'):'')+b('p:3','科目余额表')+print)+wrap('<div class="bar">科目<select id="detail">'+Object.keys(accounts).map(k=>opt(k,k+'　'+accounts[k],detail)).join('')+'</select>2026 年 6 月</div>'+table(['日期','凭证号','摘要','借方','贷方','方向','余额'],rows+'<tr class="sum"><td colspan="3">本月合计</td>'+amt(a.d)+amt(a.c)+side()+'</tr>'))
+}
+const workLabels=['办公椅期末数量（把）','办公椅加权平均单价','主营业务成本','库存商品余额','银行存款余额','应收账款余额','应付账款余额','主营业务收入净额','管理费用','销售毛利'];
+const taxLabels=['不含税销售额','销项税额','进项税额（转出前）','进项税额转出','本期应纳增值税','城市维护建设税','教育费附加','地方教育附加','6 月买卖合同计税金额','6 月印花税','二季度印花税','本月利润总额','累计实际利润额','本季应补预缴所得税','企业申报合计（不含个税及社保）'];
+const basis=['期初 200 把，本月两次入库，按实际净发出量核销','期初成本 36,000 元，按全月一次加权平均法','三个品种净销量乘以各自平均单价后合计','办公椅、打印机、复印纸及茶具合计','期初余额及当月收付','应收含税款扣除退货、回款','应付含税款扣除已付货款','批发及零售，扣除退货并做价税分离','当月服务、福利、工资、单位社保、折旧及保洁','收入减去结转成本','销售退回冲减当月销售额','货物税率 13%','含货物、服务专票及合规客票，减采购退货','外购茶具改作集体福利','上期留抵 0.00 元，无其他调整','市区税率 7%','费率 3%','费率 2%','采购合同及变更后的销售合同，税款单列','买卖合同按万分之三计提','4—5 月已计提 150 元，尚未缴纳','按当月收入、成本、费用及税金计算','累计利润总额扣除国债免税收入 1,200 元','标准税率 25%，一季度已预缴 45,000 元','含当月增值税、附加及两项季度税款'];
+function bookData(){
+ const a=books(),m=k=>r(a[k].d-a[k].c),rev=r(-m(6001)+closeMove(6001)),cost=r(m(6401)-closeMove(6401)),exp=r(m(6602)-closeMove(6602));
+ function closeMove(k){return state.v[closeLast]?.posted?r(state.v[closeLast].rows.reduce((n,x)=>n+(+x.code===k?num(x.d)-num(x.c):0),0)):0}
+ return {a,refs:{2:cost,3:a[1405].end,4:a[1002].end,5:a[1122].end,6:-a[2202].end,7:rev,8:exp,9:r(rev-cost),10:rev,11:-m(out),12:m(inn),13:-m(trans),15:-a[222103].end,16:-a[222104].end,17:-a[222105].end,19:-m(222106),20:-a[222106].end,23:-m(222107)}}
+}
+function workPage(tax){
+ const l=tax?10:0,list=tax?taxLabels:workLabels,{refs}=bookData();
+ return head(tax?'税费计算工作底稿':'存货与月末核算',b('srcs','原始单据簿')+b('profile','计税资料')+print+primary('savework','保存底稿',12))+
+ (tax?financeNotes():stockSheet())+wrap('<div class="bar"><strong>'+company+'</strong>2026 年 6 月<div class="stretch"></div>'+link('p:3','查看科目余额表')+'金额单位　元</div>'+
+ table(['核算项目','取数口径','账簿参考数','手工核算数'],list.map((name,j)=>{
+ const i=l+j;
+ return '<tr><td>'+name+'</td><td class="cellnote">'+basis[i]+'</td><td class="num readonly">'+(i in refs?fmt(refs[i]):'—')+'</td>'+edit('work',i,name)+'</tr>'
+ }).join(''))+'<div class="bar">账簿参考数取自已过账分录，未结转或未计提时可能为零。浅黄色栏由经办人填写。<div class="stretch"></div>'+b('p:7','期末结转')+(tax?b('p:8','申报中心','line'):'')+'</div>','tax')
+}
+function edit(group,k,name){return '<td class="edit">'+input(group+'.'+k,state[group][k]??'',name,'inputmode="decimal" placeholder=" " maxlength="15" '+(workLocked(Number(k))?'disabled':''))+'</td>'}
+function closing(){
+ return head('期末结转与计提',b('p:5','存货核算')+b('p:6','税费计算'))+
+ wrap('<div class="bar">2026 年 6 月　仅生成凭证草稿，核实金额并审核过账后才进入账簿。</div>'+table(['业务类型','金额依据','凭证状态','操作'],stockLabels.map((n,j)=>'<tr><td>'+n+'</td><td>'+['存货核算中的主营业务成本','三项附加和当月应计印花税','本期应纳增值税','本季应补预缴所得税','将收入、费用及成本转入本年利润'][j]+'</td><td>'+(state.v[j+N]?badge(j+N):'未生成')+'</td><td>'+(state.v[j+N]?link('v:'+(j+N),'查看凭证'):'')+(state.v[j+N]?.posted?'':link('make:'+j,'生成凭证'))+'</td></tr>').join('')))+hint('计提税费前先核对税费计算底稿。结转损益前，请确认全部业务和计提凭证已过账。若后续调整原业务，应先取消损益结转，再重新生成相关凭证。')
+}
+function make(j){
+ const v=i=>num(state.work[i]),needs=[[2],[15,16,17,19],[14],[23],[]][j];
+ if(needs.some(i=>!good(state.work[i])))return say('请先在工作底稿填写'+needs.map(i=>[...workLabels,...taxLabels][i]).join('、'));
+ let rows=[[[6401,v(2)],[1405,0,v(2)]],[[6403,r(v(15)+v(16)+v(17)+v(19))],[222103,0,v(15)],[222104,0,v(16)],[222105,0,v(17)],[222106,0,v(19)]],[[22210104,v(14)],[222102,0,v(14)]],[[6801,v(23)],[222107,0,v(23)]]][j];
+ if(j===4){
+ const a=books();rows=[];let gain=0;
+ for(const k of [6001,6401,6403,6601,6602,6603,6711,6111,6801]){
+ const x=a[k].end;if(x)rows.push(x<0?[k,-x]:[k,0,x]);gain=r(gain-x)}
+ if(gain)rows.push(gain>0?[4103,0,gain]:[4103,-gain]);
+ }
+ if(!rows.some(x=>x[1]||x[2]))return say('当前没有可结转金额');
+ replaceVoucher(j+N,voucher(j+N,rows.filter(x=>x[1]||x[2]),stockLabels[j]))
+}
+
+
+const taxNames=['增值税及附加税费','财产和行为税 · 印花税','企业所得税预缴'];
+const forms=[
+ [['1','13% 税率货物 · 专用发票销售额（红字已冲减）','special'],['1','专用发票销项税额','specialTax'],['1','其他发票销售额','retail'],['1','其他发票销项税额','retailTax']],
+ [['1','本期抵扣蓝字专票份数（教学口径）','cnt'],['1','专票净额（不含另列的客票）','cost'],['8b','国内旅客运输凭证份数','travelN'],['8b','国内旅客运输不含税金额','travelBase'],['8b','国内旅客运输进项税额','travelVAT'],['12','本期申报抵扣进项税额合计','input'],['15','集体福利、个人消费对应的转出税额','welfare']],
+ [['1','按适用税率计税销售额','sales'],['2','其中，应税货物销售额','goods'],['11','销项税额','output'],['12','进项税额','deduct'],['13','上期留抵税额','prior'],['14','进项税额转出','transfer'],['17','应抵扣税额合计','available'],['18','实际抵扣税额','used'],['19','应纳税额','due'],['20','期末留抵税额','carry'],['24','应纳税额合计','dueAll'],['34','本期应补（退）税额','vat']],
+ [['','计税依据 · 实际缴纳增值税','base'],['','城市维护建设税　7%','city'],['','教育费附加　3%','edu'],['','地方教育附加　2%','local']],
+ [['','买卖合同 · 4—5 月计税金额','early'],['','买卖合同 · 6 月计税金额','month'],['','计税金额合计','quarter'],['','本期应纳印花税　0.03%','stamp']],
+ [['','利润总额（本年累计）','profit'],['','减　国债利息免税收入','bond'],['','实际利润额','actual'],['','应纳所得税额　25%','incomeTax'],['','减免所得税额','cut'],['','本年累计已预缴所得税额','paid'],['','本期应补（退）所得税额','cit']]
+];
+const formTitle=['增值税及附加税费申报表附列资料（一）','增值税及附加税费申报表附列资料（二）','增值税及附加税费申报表（一般纳税人适用）','附加税费情况表','财产和行为税纳税申报表 · 印花税','企业所得税月（季）度预缴纳税申报表（A 类）'];
+const formKind=i=>i<4?0:i-3;
+const workLocked=i=>i<10?frozen():i<18?!!receipt(0):i<=20?!!receipt(1):i<24?!!receipt(2):[0,1,2].every(k=>receipt(k));
+const receipt=k=>state.receipts.find(x=>x.kind===k&&!x.void);
+const period=k=>'2026 年 '+([1,2].includes(k)?'4 月 1 日':'6 月 1 日')+' 至 2026 年 6 月 30 日';
+function formCells(i,locked=false,data=state.forms){
+ const col=i===5?'本年累计金额':i===2?'一般项目 · 本月数':i===1?'份数 / 金额 / 税额':'本期金额';
+ return table(['项目','栏次',col],forms[i].map(([no,label,k])=>'<tr><td>'+label+'</td><td style="text-align:center;width:14%">'+(no||'—')+'</td><td class="'+(locked?'num readonly':'edit')+'" style="width:30%">'+(locked?(k==='cnt'?num(data[k]):fmt(data[k])):input('forms.'+k,state.forms[k]||'',label,'inputmode="decimal" maxlength="15"'))+'</td></tr>').join(''))
+}
+function taxPage(){
+ const k=formKind(sub),filed=receipt(k),locked=!!filed;
+ return head('电子税务局 '+tag('教学模拟',1),b('p:14','个税扣缴')+b('p:15','社保费申报')+b('p:9','申报记录')+b('workpeek','核算底稿')+print)+
+ wrap('<div class="bar"><strong>税费申报及缴纳</strong>纳税人　'+company+'　识别号　SIM-3201-CC06<div class="stretch"></div>一般纳税人</div>'+
+ '<div class="tabbar">'+tabs.map((n,j)=>b('tab:'+j,n,j===sub?'active':'')).join('')+'</div>'+
+ '<div class="pad"><div class="paperTitle"><span>'+formTitle[sub]+'</span></div><div class="meta"><span>税款所属期　'+period(k)+'</span><label>经办人　'+input('who',state.who,'经办人','style="width:105px" maxlength="25" '+(locked?'disabled':''))+'</label><span>金额单位　人民币元（列至角分）</span>'+(locked?tag('已受理',1):tag('未申报'))+'</div>'+
+ formCells(sub,locked)+
+ '<div class="foot"><div class="actions">'+(locked?link('viewreceipt:'+state.receipts.indexOf(filed),'查看模拟回执'):b('saveform','暂存申报表','',12)+(sub===2?b('pull','从附表取数'):'')+b('validate','表间校验','line'))+'</div>'+
+ (locked?'':primary('review','申报'+taxNames[k]))+'</div>'+
+ hint(['填写货物销售明细。专票销售额需扣除已开红字的退货，零售收入按不含税额申报。','本期勾选前收到一张采购红票，金额和税额按净额填列，份数仅填蓝字专票。合计进项含两张实名客票的税额。餐饮、保洁、住宿及普通出租车票不抵扣。福利用品为前期购入，本月填列转出。','本表按一般计税项目摘列。可从销售、进项明细带入数据，税额及抵扣栏由经办人填报。','增值税和附加税费合并申报。请同时核对前两张附表及主表。','按季汇总本公司买卖合同，税款单列。本表按题设无减免及预缴。','按实际利润额预缴，填列累计金额。本例减除上半年国债免税利息，其他调整留待年度汇算。'][sub]+' 本页采用教学简表，未涉及的栏次省略。')+'</div>','tax')
+}
+function checkForm(k){
+ const errors=[],warnings=[],f=state.forms,n=t=>num(f[t]);
+ for(const [i,arr] of forms.entries())if(formKind(i)===k)for(const [_,label,id] of arr)if(!good(f[id])||(id==='cnt'&&!Number.isInteger(n(id))))errors.push([i,id,label+' 未填或格式有误']);
+ const eq=(i,id,v,msg)=>{if(good(f[id])&&n(id)!==r(v))errors.push([i,id,msg])};
+ if(k===0){
+ eq(1,'travelN',2,'请核对实名旅客运输凭证份数');eq(1,'travelBase',1500,'请核对两张客票的计税金额');eq(1,'travelVAT',135,'请核对实名客票抵扣额');eq(0,'specialTax',n('special')*.13,'专票税额与 13% 税率不符');eq(0,'retailTax',n('retail')*.13,'其他发票税额与 13% 税率不符');
+ eq(2,'sales',n('special')+n('retail'),'主表第 1 栏与销售明细不符');eq(2,'goods',n('sales'),'本企业销售全部为货物');
+ eq(2,'output',n('specialTax')+n('retailTax'),'销项税额与销售明细不符');eq(2,'deduct',n('input'),'进项税额与附表二不符');
+ eq(2,'prior',0,'本期无上期留抵');eq(2,'transfer',n('welfare'),'转出金额与附表二不符');
+ eq(2,'available',n('deduct')+n('prior')-n('transfer'),'第 17 栏应为第 12 栏加第 13 栏减第 14 栏');
+ eq(2,'used',Math.min(n('available'),n('output')),'实际抵扣税额应取应抵扣额和销项额的较小值');
+ eq(2,'due',n('output')-n('used'),'第 19 栏应为销项税额减实际抵扣额');
+ eq(2,'carry',n('available')-n('used'),'期末留抵应为应抵扣额减实际抵扣额');
+ eq(2,'dueAll',n('due'),'第 24 栏应等于第 19 栏');eq(2,'vat',n('dueAll'),'无预缴及其他调整时第 34 栏等于第 24 栏');
+ eq(3,'base',n('vat'),'附加计税依据与主表不符');
+ ['city','edu','local'].forEach((id,j)=>eq(3,id,n('base')*[.07,.03,.02][j],forms[3][j+1][1]+' 计算不符'))
+ }else if(k===1){
+ eq(4,'early',500000,'4—5 月合同金额与税源资料不符');eq(4,'quarter',n('early')+n('month'),'季度合同金额与分月合计不符');eq(4,'stamp',n('quarter')*.0003,'税额应按万分之三计算')
+ }else{
+ eq(5,'bond',1200,'核对上半年免税国债利息');eq(5,'actual',n('profit')-n('bond'),'实际利润额应扣除免税国债利息');eq(5,'incomeTax',n('actual')*.25,'累计税额与 25% 税率不符');eq(5,'cut',0,'本例无减免');eq(5,'paid',45000,'请核对一季度已预缴所得税额');eq(5,'cit',Math.max(0,n('incomeTax')-n('paid')-n('cut')),'本期预缴金额与累计应纳、已缴税额不符')
+ }
+ const refs=bookData().refs,keys=[{sales:10,output:11,deduct:12,transfer:13,vat:14,city:15,edu:16,local:17},{month:18,stamp:20},{actual:22,cit:23}][k];
+ for(const [name,i] of Object.entries(keys)){
+ if(!good(state.work[i]))errors.push([6,i,'请在税费计算底稿补填「'+taxLabels[i-10]+'」']);
+ else if(n(name)!==num(state.work[i]))errors.push([6,i,taxLabels[i-10]+' 与计算底稿不一致']);
+ if(i in refs&&r(refs[i])!==n(name))warnings.push(taxLabels[i-10]+' 与已过账账簿不一致，账面 '+fmt(refs[i])+' 元')
+ }
+ const expected=[{special:239500,retail:96400,cnt:9,cost:282500,input:36300,welfare:260},{month:513500},{profit:292927.85}][k];
+ for(const [name,v] of Object.entries(expected))if(n(name)!==v)warnings.push('请对照本月原始资料复核「'+forms.flat().find(x=>x[2]===name)[1]+'」');
+ if(!posted().length)warnings.push('当前没有已过账凭证。');
+ return {errors,warnings}
+}
+function payable(k,f=state.forms){return r([['vat','city','edu','local'],['stamp'],['cit']][k].reduce((x,p)=>x+num(f[p]),0))}
+function validate(k,review=false){
+ if(!state.who.trim())return say('请填写模拟经办人');const {errors,warnings}=checkForm(k);
+ if(errors.length){show('申报校验 · 存在 '+errors.length+' 处异常',errors.map(([i,id,m])=>'<p>'+link('fix:'+i+':'+id,i===6?'计算底稿':tabs[i])+'　'+m+'</p>').join(''));return}
+ show(review?'确认模拟申报':'表内及表间校验通过','<h3>'+taxNames[k]+'</h3><p>'+period(k)+'</p><h2>本次应缴　¥ '+fmt(payable(k))+'</h2>'+(warnings.length?hint(warnings.join('<br>'),true):hint('账表校验未发现差异。'))+'<p>本次申报只保存在本机。提交后锁定账簿和本税种底稿，如需修改，可在申报记录中作废相应回执。</p><div class="actions">'+b('close','返回核对')+(review?primary('submit:'+k,'确认模拟提交'):'')+'</div>')
+}
+function historyPage(){
+ return head('申报记录',b('p:8','申报中心')+print)+wrap('<div class="bar">纳税人　'+company+'<div class="stretch"></div>已申报合计　<strong>¥ '+fmt(state.receipts.reduce((s,x)=>s+(x.void?0:x.pay),0))+'</strong></div>'+table(['回执编号','税费种','所属期','申报时间','应缴金额','状态','操作'],state.receipts.map((x,i)=>'<tr><td>SIM-06-'+pad(i+1)+'</td><td>'+taxNames[x.kind]+'</td><td>'+([1,2].includes(x.kind)?'2026 年第二季度':'2026 年 6 月')+'</td><td>'+esc(x.time)+'</td>'+amt(x.pay)+'<td>'+tag(x.void?'已作废':'已受理',!x.void)+'</td><td>'+link('viewreceipt:'+i,'查看回执')+(x.void?'':link('void:'+i,'作废'))+'</td></tr>').join(''))+(!state.receipts.length?empty('暂无申报记录'):''))
+}
+function receiptPage(i){
+ const x=state.receipts[i];
+ ws.innerHTML=head('申报回执',b('p:9','返回记录')+print)+wrap('<div class="paperTitle">模拟纳税申报回执</div><div class="meta"><span>'+company+'　SIM-06-'+pad(i+1)+'</span><span class="seal">'+(x.void?'已作废':'模拟受理')+'</span></div><p>'+taxNames[x.kind]+'　'+period(x.kind)+'</p><p>申报时间　'+esc(x.time)+'　　经办人　'+esc(x.who)+'</p><h3>合计应缴　¥ '+fmt(x.pay)+'</h3>'+(x.kind>=3?payrollGrid(x.kind,x.data,true):'')+forms.map((_,j)=>formKind(j)===x.kind?'<h3>'+formTitle[j]+'</h3>'+formCells(j,true,x.data):'').join('')+hint('模拟回执仅用于实训，不具备完税证明效力。'),'tax pad')
+}
+
+
+// 模拟业务原单、银行明细及月末核算说明共用同一组交易。
+kinds.push('石金银行','业务流程');
+const homeAccount='教学户 SJ-CC-001';
+const cashMap={...extraCash,0:45200,1:-33900,2:-107350,5:33900,7:150000,8:-60000,9:67800,10:-3180,13:-22600,14:10000,15:1130,16:16272,17:9040,19:26160,20:-1808,22:-45200,23:8475,24:5000,25:-5000,28:-netPay,29:-insTotal,31:-1000,32:-9600,33:-1152,34:-priorPit};
+const changes={35:20,2:500,3:500,4:-600,5:-100,6:20,9:-200,11:-10,12:40,13:200,15:-10,16:-100,17:-5,18:-20,20:1,21:-50};
+const actionsByDay=[
+ ['收回期初应收款','查东港书店上月欠款和银行到账回单，核对付款人。','填收款单，冲销应收账款。上月已经确认销售，本月不再计收入和销项税。','东港书店应收款由 45,200.00 元降至零。'],
+ ['支付上月采购款','查林达家具厂期初应付款，按对账金额填制银行付款指令。','核对付款回单后填付款单，冲销应付账款。本月没有新进货，也不重复抵扣。','应付林达家具厂的上月货款全部结清。'],
+ ['购进 C1 办公椅并当日付款','核对 CG01 合同和采购专票。验收 500 把办公椅，填写采购入库单。','按不含税金额登记库存，确认专票进项税，银行按价税合计付款。','购进成本按 500 × 190 元计算。买卖合同的价款和税款分别列明。'],
+ ['赊购 C1 办公椅','核对 CG02 合同、专票和送货单，验收 500 把并办入库。','货款尚未支付。将价款计入库存、税款计入进项，价税合计挂应付账款。','青山家具厂应付款增加 113,000.00 元，6 月 15 日部分结算。'],
+ ['向瑞安公司批发办公椅','复核 XS01 销售合同。仓库发出 600 把，客户签收，开具增值税专用发票。','填销售出库单，按不含税金额确认收入及销项税，含税货款记应收。暂不收款。','应收 216,960.00 元。成本月末统一结转。6 月 11 日发生退货。'],
+ ['门店现销第一批','核对当日零售清单、普通发票与收单结算回单。100 把 × 含税 339 元。','填零售汇总单。用含税价除以 1.13 还原收入，差额为销项税，款项全部到账。','不含税单价 300.00 元。门店不另签书面合同，成本月末结转。'],
+ ['批发客户退回办公椅','调取 6 月 7 日销售单。仓库验收退回的 20 把，复核退货入库单、合同变更单和红字专票。','退货单录入正数量 20，把原销售收入和销项税冲回，减少客户欠款。原款未收，无退款流水。','XS01 变更后净销售 580 把，不含税价款 185,600.00 元，应收余额 209,728.00 元。'],
+ ['收取瑞安公司部分货款','核对 XS01 退货后的应收款及银行到账回单。','填收款单，按实际到账金额核销应收款。不要再次开票或确认销售。','209,728.00 − 150,000.00 ＝ 59,728.00 元，余款下月催收。'],
+ ['向青山家具厂部分付款','核对 6 月 5 日 CG02 应付明细。按约定支付 60,000.00 元。','填写付款指令，复核收款人及金额，凭回单登记付款单，冲减应付。','113,000.00 − 60,000.00 ＝ 53,000.00 元，余额下月支付。'],
+ ['门店现销第二批','门店交付 200 把，含税单价 339 元。核对普通发票、零售汇总单及收单结算回单。','填写零售汇总单，将银行实收金额拆分为不含税收入和销项税。','两次零售共 300 把，收款共 101,700.00 元，不含税收入合计 90,000.00 元。'],
+ ['支付管理系统服务费','核对云帆科技公司当月服务专票，价税合计 3,180.00 元，税率 6%。','填写费用报销单和付款指令。按不含税金额记入管理费用，专票税额作进项抵扣。','本次服务在当月耗用，无库存变化。'],
+ ['领用茶具发放福利','核对领料单、福利审批与职工签收表。茶具为期初外购库存，原进项已抵扣。','填福利领用单，按原成本结转库存，将已抵扣税额转出。先计提职工福利，再登记发放。','领用 10 套，每套 200 元。福利成本含转出税额。茶具结存为零，不涉及银行收付。'],
+ ...addedNotes.slice(0,18),
+ ['计提管理设备折旧','核对资产卡片和折旧计算表。本月无设备处置，按表计提 2,000.00 元。','填折旧计提单，记入管理费用和累计折旧，无银行业务。','累计折旧为 22,000.00 元，设备账面净值为 98,000.00 元。'],
+ ['支付门店保洁费','核对清源保洁公司普通发票和当月验收记录，确认应付总额 1,000.00 元。','填费用报销单和银行付款指令。按案例规定全额列入管理费用，不单列可抵扣进项。','核对最后一笔付款回单，然后进行月末对账、库存核算和税费计提。']
+];
+actionsByDay.push(...addedNotes.slice(18));
+const settle=[0,1,7,8,19,22,23],nonTax=order.filter(i=>!spec[i][4]),bankIds=order.filter(i=>cashMap[i]);
+const tx=slips.map((s,i)=>{
+ const data=original(i),{base,tax,gross}=amounts(i,data),change=changes[i]||0,cash=cashMap[i]||0;
+ const balance=r(300000+bankIds.filter(j=>rank(j)<=rank(i)).reduce((a,j)=>a+cashMap[j],0));
+ const stock=(data.item.startsWith('C1')?200:i===11?10:0)+order.slice(0,rank(i)+1).filter(j=>spec[j][1]===data.item).reduce((n,j)=>n+(changes[j]||0),0);
+ const qty=change?data.q+' '+unitFor(i):'—',price=change?fmt(data.p)+' 元/'+unitFor(i)+(rateInc(i)?'（含税）':i===11?'（成本）':'（不含税）'):'—';
+ const ref='SJ-2606-'+pad(bankIds.indexOf(i)+1);
+ const method=({35:'折扣现购',45:'差旅报销',46:'国债付息',48:'贷款扣息',49:'存款结息',3:'赊购',4:'赊销',5:'门店收单',6:'冲减应收',9:'门店收单',11:'福利领用',12:'赊购',14:'预收货款',15:'供应商退款',17:'门店收单',18:'预收抵扣及赊销',20:'原路退款',21:'赊销',24:'预收订金',25:'退还订金',28:'银行代发',29:'协议扣款',32:'协议扣款',33:'协议扣款',34:'协议扣款'})[i]||(cash?'银行转账':'月末计提');
+ return {i,data,base,tax,gross,qty,price,cash,balance,stock,change,ref,method}
+});
+function seal(){
+ return '<svg viewBox="0 0 140 140" class="sjseal" role="img" aria-label="石金银行 业务专用章 教学模拟"><g transform="rotate(-10 70 70)" fill="#be3235"><circle cx="70" cy="70" r="64" fill="none" stroke="currentColor" stroke-width="3.7"/><circle cx="70" cy="70" r="59" fill="none" stroke="currentColor" stroke-width="1.2"/><g text-anchor="middle" font-family="SimSun,serif" font-weight="bold">'+['石','金','银','行'].map((n,j)=>'<text x="70" y="35" font-size="19" transform="rotate('+(j*29-43.5)+' 70 70)">'+n+'</text>').join('')+'<path d="M49 50h15l6-5 6 5h15M35 85h70" stroke="currentColor" fill="none" stroke-width="1.7"/><text x="70" y="78" font-size="20">业务专用章</text><text x="70" y="104" font-size="15">教学模拟</text></g></g></svg>'
+}
+const bankLogo='<span class="sjlogo"><svg viewBox="0 0 40 40"><path fill="currentColor" d="M20 0 40 20 20 40 0 20Z"/><path fill="white" d="M20 7 7 20l4 4 9-9h9zm0 26 13-13-4-4-9 9h-9z"/></svg>石金银行</span>';
+function bankPaper(i){
+ const {data:d,cash,method,ref}=tx[i],inc=cash>0,party=d.party,from=inc?party:company,to=inc?company:party;
+ if(!cash)return '';
+ const acct=x=>x===company?homeAccount:'教学户 SJ-'+pad(slips.findIndex(s=>s[3]===x)+1);
+ return '<article class="sjpaper"><div class="sjcap">'+bankLogo+'<small>企业网银　/　电子回单</small></div><h2>'+ (inc?'收款':'付款')+'业务回单</h2><div class="meta"><span>交易日期　'+d.date+'</span><span>回单编号　'+ref+'</span></div><table><tr><th>付款人</th><td>'+from+'</td><th>收款人</th><td>'+to+'</td></tr><tr><th>付款账号</th><td>'+acct(from)+'</td><th>收款账号</th><td>'+acct(to)+'</td></tr><tr><th>结算方式</th><td>'+method+'</td><th>交易状态</th><td>已入账（模拟）</td></tr><tr><th>人民币</th><td colspan="3"><strong>¥ '+fmt(Math.abs(cash))+'</strong>　'+upper(Math.abs(cash))+'</td></tr><tr><th>用途</th><td colspan="3">'+d.summary+'　·　'+no(i)+'</td></tr></table><div class="sjfoot"><div>石金银行 · 南京教学支行<br><small>虚构教学回单，无支付效力</small></div>'+seal()+'</div></article>'
+}
+function matchTx(i){
+ const v=state.v[i],t=tx[i];
+ if(!v?.posted)return ['未过账',false];
+ const movement=r(v.rows.filter(x=>+x.code===1002).reduce((a,x)=>a+num(x.d)-num(x.c),0));
+ if(v.date!==t.data.date)return ['日期不符',false];
+ if(movement!==t.cash)return ['金额不符',false];
+ return ['已核对',true]
+}
+function bankStrip(i){
+ const t=tx[i];if(!t?.cash)return '';
+ return '<div class="sjstrip"><div>'+bankLogo+'<div>回单附件　'+t.ref+'　·　'+t.data.date+'</div></div><div><b>'+t.data.party+'</b><div>'+t.method+'　'+(t.cash>0?'收款':'付款')+' ¥ '+fmt(Math.abs(t.cash))+'</div></div><div class="sjend">'+b('bill:'+i,'查看回单','line')+seal()+'</div></div>'
+}
+function flowCard(i,standalone=false){
+ const {data:d,base,tax,gross,qty,price,cash,balance,stock,change,method}=tx[i],s=slips[i],notes=actionsByDay[i],red=isRed(i)?-1:1;
+ const prices=nonTax.includes(i)?'<b>'+(i===31?'费用总额':'业务金额')+'</b><span>¥ '+fmt(gross)+'</span>':'<b>'+(i===11?'领用成本':'不含税金额')+'</b><span>'+fmt(red*base)+'</span><b>'+(i===11?'进项转出 '+d.rate+'%':'增值税 '+d.rate+'%')+'</b><span>'+fmt(red*tax)+'</span><b>'+(i===11?'福利成本':'价税合计')+'</b><span>'+fmt(red*gross)+'</span>';
+ return '<article class="caseCard"><div class="caseTop"><strong>06 月 '+s[0]+' 日　'+notes[0]+'</strong><small>'+no(i)+'</small></div><div class="caseBody"><p><b>往来单位 / 部门</b>　'+d.party+'　·　'+method+'</p><p><b>原始资料</b>　'+s[2]+'</p><div class="caseNumbers">'+(qty!=='—'?'<b>'+d.item+'</b><span>'+qty+' × '+price+'</span>':'')+prices+'</div><p><b>经办</b>　'+notes[1]+'</p><p><b>填单与核算</b>　'+notes[2]+'</p><p><b>核对</b>　'+notes[3]+'</p><div class="caseBal">'+(change?d.item+(change>0?'入库 ':'出库 ')+Math.abs(change)+' '+unitFor(i)+'，结存 '+stock+' '+unitFor(i)+'　·　':'')+(cash?'石金银行'+(cash>0?'收入 ':'支出 ')+fmt(Math.abs(cash))+' 元':'本笔无银行收付')+'　·　银行余额 '+fmt(balance)+' 元</div>'+
+ (standalone?'':'<div class="row noPrint">'+b('route:'+i,'办理业务','blue')+b('bundle:'+i,'本笔讲评','line')+b('src:'+i,'原始凭证')+(invoices.includes(i)?b('invoice:'+i,'查看发票'):priorTax(i)?b('p:16','上月税费'):i>=26&&i<=29?b('salary:1','工资结算表'):'')+(cash<0?b('transfer:'+i,'转账制单'):'')+(cash?b('bill:'+i,'银行回单'):'')+b('doc:'+i,'填制'+spec[i][0],'line')+b('v:'+i,'记账凭证')+'</div>')+'</div></article>'
+}
+const flowFoot='<div class="caseSummary"><h3>月末业务汇总</h3><p>办公椅净售 880 把，结存 320 把。打印机净售 24 台，结存 36 台。复印纸净售 150 箱，结存 40 箱。茶具已全部发放。</p><p>专票未税净销售额 239,500 元，普票 96,400 元，销售收入合计 335,900 元。主营业务成本 208,400 元。应收瑞安 59,728 元，应付青山 53,000 元。另有新橙图文应收及春禾纸品应付各 11,300 元。</p><p>银行期初 300,000 元，期末 '+fmt(tx[order.at(-1)].balance)+' 元，已含 5 月税款和本月社保扣款。6 月代扣个税 '+fmt(pitTotal)+' 元应于次月缴纳。</p><p>分别核对月末库存和工资社保后，结转销售成本，计提税费，结转损益。逐项完成个税、社保、增值税及附加、印花税和企业所得税模拟申报。</p></div>';
+let flowIndex=32,bankFilter='all',bankSelection=32,bankMode='statement',payment=32;
+function flowPage(){
+ const entries=order.map(i=>{const t=tx[i];return '<tr class="'+(flowIndex===i?'picked':'')+'"><td>'+link('flow:'+i,'06-'+t.data.date.slice(-2))+'</td><td>'+link('route:'+i,t.data.summary)+'</td><td>'+t.data.party+'</td><td>'+t.qty+'</td><td>'+t.price+'</td><td class="num">'+fmt((isRed(i)?-1:1)*t.gross)+'</td><td>'+t.method+'</td></tr>'}).join('');
+ return head('逐笔业务流程',b('handbook','打印业务与汇总')+b('profile','期初与税率'))+wrap('<div class="bar">'+selector(flowIndex,'flowPick')+b('flow:'+order[Math.max(0,rank(flowIndex)-1)],'上一笔')+b('flow:'+order[Math.min(N-1,rank(flowIndex)+1)],'下一笔')+'</div>'+flowCard(flowIndex),'flowWrap')+wrap('<div class="panelTitle">6 月经济业务明细　<small>金额单位　元　·　点击摘要进入操作模块，点击日期查看业务说明</small></div>'+table(['日期','业务摘要','对方单位','数量','单价与口径','业务金额','结算方式'],entries,'compact')+'<details class="monthReview"><summary>月末汇总核对　·　建议完成独立核算后展开</summary>'+flowFoot+'</details>')
+}
+function bankPage(){
+ const all=bankIds.map(i=>tx[i]),ins=all.filter(t=>t.cash>0).reduce((n,t)=>n+t.cash,0),outs=-all.filter(t=>t.cash<0).reduce((n,t)=>n+t.cash,0);
+ const balance=all.at(-1).balance,diff=r(balance-books()[1002].end);
+ const line='<div class="sjhead">'+bankLogo+'<span>企业网上银行　·　模拟环境</span><span>'+company+'　'+homeAccount+'</span></div>';
+ const nav='<div class="tabbar">'+[['statement','账户明细'],['pay','转账制单'],['receipt','电子回单'],['recon','银企对账']].map(([k,t])=>b('bank:'+k,t,k===bankMode?'active':'')).join('')+'</div>';
+ let content='';
+ if(bankMode==='receipt')content='<div class="bar"><select id="receiptPick" aria-label="选择银行回单">'+all.map(t=>opt(t.i,t.ref+'　'+t.data.summary,bankSelection)).join('')+'</select>'+b('v:'+bankSelection,'关联凭证')+b('doc:'+bankSelection,'填制单据')+(proofMap[bankSelection]?b('src:'+bankSelection,'结算依据'):'')+b('flow:'+bankSelection,'业务说明')+b('print','打印回单','line',13)+'</div>'+bankPaper(bankSelection);
+ else if(bankMode==='pay')content=paymentForm();
+ else{
+ const recon=bankMode==='recon';
+ const items=recon?[['银行对账单余额',balance],['企业账面余额',books()[1002].end],['银行减账面',diff],['未匹配流水（笔）',all.filter(t=>!matchTx(t.i)[1]).length]]:[['期初余额',opening[1002]],['本月收入',ins],['本月支出',outs],['期末余额',balance]];
+ const filtered=all.filter(t=>bankFilter==='all'||(bankFilter==='in'&&t.cash>0)||(bankFilter==='out'&&t.cash<0)||(bankFilter==='un'&&!matchTx(t.i)[1]));
+ const ledgerRows=filtered.map(t=>'<tr><td>06-'+slips[t.i][0]+'</td><td>'+link('bill:'+t.i,t.ref)+'</td><td>'+t.data.party+'</td><td>'+t.data.summary+'</td>'+amt(Math.max(0,t.cash))+amt(Math.max(0,-t.cash))+amt(t.balance)+'<td>'+tag(...matchTx(t.i))+'</td><td>'+link('v:'+t.i,vn(t.i))+'</td></tr>').join('');
+ content='<div class="sjmetrics">'+items.map(([k,v],j)=>'<div><small>'+k+'</small><strong>'+(recon&&j===3?v:fmt(v))+'</strong></div>').join('')+'</div><div class="bar"><strong>2026 年 6 月</strong><select id="bankFilter" aria-label="筛选交易">'+options({all:'全部交易',in:'收入',out:'支出',un:'未匹配'},bankFilter)+'</select><small>共 '+filtered.length+' 笔　金额单位　元</small><span class="stretch"></span>'+b('print','打印明细','',13)+'</div>'+table(['日期','回单号','对方户名','摘要','收入','支出','交易后余额','对账状态','凭证号'],ledgerRows,'compact')+(!filtered.length?empty('没有符合条件的交易'):'')+hint(recon?'按关联凭证号、交易日期、银行存款科目方向与金额核对。额外自制凭证会影响账面余额，请在银行存款明细账中复核。':'本月对账单按案例中已完成的 '+bankIds.length+' 笔收付列示。点击回单号查看原件，点击凭证号填制或核对分录。')
+ }
+ return head('石金银行',b('detail:1002','银行存款明细账')+b('p:11','业务流程'))+wrap(line+nav+'<div class="sjbody">'+content+'</div>','bankPanel')
+}
+function paymentForm(){
+ const t=tx[payment],done=state.bankOrders?.[payment],v=done||((state.bankDraft??={})[payment]??={});
+ return (priorTax(payment)?taxSlip(payment):'')+'<div class="bar">付款依据<select id="payPick">'+bankIds.filter(i=>cashMap[i]<0).map(i=>opt(i,no(i)+'　'+slips[i][1],payment)).join('')+'</select>'+b('flow:'+payment,'业务说明')+'</div><div class="payform"><h2>'+(priorTax(payment)?'税费缴款确认书':payment===28?'工资代发申请':'企业转账凭证')+'　'+tag(done?'模拟已复核':'模拟制单',!!done)+'</h2><p>付款人　'+company+'　·　'+homeAccount+'</p><div class="formgrid"><label>交易日期<input id="payDate" type="date" value="'+t.data.date+'" disabled></label><label>收款单位<select id="beneficiary" data-path="bankDraft.'+payment+'.party" '+(done?'disabled':'')+'>'+opt('','请选择收款单位','')+[...new Set(bankIds.filter(j=>cashMap[j]<0).map(j=>slips[j][3]))].map(n=>opt(n,n,v.party)).join('')+'</select></label><label>付款金额（元）<input inputmode="decimal" id="payValue" data-path="bankDraft.'+payment+'.amount" maxlength="14" value="'+esc(v.amount)+'" '+(done?'disabled':'')+'></label><label>付款用途<input id="payMemo" data-path="bankDraft.'+payment+'.memo" maxlength="48" value="'+esc(v.memo)+'" '+(done?'disabled':'')+'></label></div><div class="foot"><span id="payError" role="status" class="danger"></span>'+(done?b('bill:'+payment,'查看盖章回单','blue'):primary('reviewpay','复核转账'))+'</div>'+hint('仅重演本月已发生的模拟付款。复核后关联原回单，不重复扣款，也不自动登记会计分录。')+'</div>'
+}
+function reviewPayment(){
+ const t=tx[payment],party=$('beneficiary').value,amount=$('payValue').value,memo=$('payMemo').value.trim();
+ const rated=markQuiet('bank_'+payment);
+ if(!good(amount)||num(amount)!==-t.cash||party!==t.data.party||!memo){if(rated?.complete)return openGrade('bank_'+payment);$('payError').textContent='请对照业务资料核对收款单位、付款金额并填写用途。';return}
+ const j=payment;
+ ask('复核转账凭证','收款人　'+esc(party)+'<br>金额　¥ '+fmt(amount)+'<br>用途　'+esc(memo)+'<br>本操作只关联已有教学流水，不会实际转账。','确认模拟转账',()=>{state.bankOrders??={};state.bankOrders[j]={party,amount,memo};bankSelection=j;bankMode='receipt';go(10);markAfterSave(['bank_'+j])})
+}
+function handbook(){
+ return '<div class="handbook"><h1>澄川商贸　｜　2026 年 6 月业务流程说明</h1><p>江苏澄川商贸有限公司　·　一般纳税人　·　石金银行南京教学支行　·　金额单位为人民币元</p><p>办公椅期初 200 把，每把 180 元。茶具期初 10 套，每套 200 元。银行存款期初 300,000 元。以下金额依模拟原单列示，退货按负数冲减。</p>'+order.map(i=>flowCard(i,true)).join('')+flowFoot+'</div>'
+}
+function bankCommand(cmd,i,arg){
+ if(cmd==='bank'){bankFilter='all';bankMode=arg;go(10)}
+ if(cmd==='bill'){bankMode='receipt';bankSelection=i;go(10)}
+ if(cmd==='flow'){flowIndex=i;go(11)}
+ if(cmd==='transfer'){payment=i;bankMode='pay';go(10)}
+ if(cmd==='reviewpay')reviewPayment();
+ if(cmd==='handbook'){ws.innerHTML=head('全部业务说明',b('p:11','返回逐笔业务')+print)+wrap(handbook(),'pad');window.scrollTo(0,0);window.print()}
+}
+
+
+kinds.push('发票管理','工资与档案','个税扣缴','社保费申报','上月税费');
+taxNames.push('个人所得税 · 工资薪金','社会保险费');
+let invFocus=2,invFilter='all',payTab=0,empFocus=0;
+function taxSlip(i){
+ const [name,amount,,detail]=oldTaxes[i-32];
+ return '<article class="taxSlip"><h2>税收电子缴款书（教学模拟）</h2><p>纳税人　'+company+'　　缴款书号　SIM-JK-05-'+pad(i-31)+'</p><p>所属期　2026-05-01 至 2026-05-31　　缴款日期　2026-06-01</p><p>'+name+'　·　'+detail+'</p><p>合计金额　¥ '+fmt(amount)+'　'+upper(amount)+'</p><p>扣款账户　石金银行　'+homeAccount+'　　模拟三方协议扣款</p></article>'
+}
+function priorPage(){
+ return head('月初缴款 · 5 月税费',b('p:3','科目余额表')+print)+wrap('<div class="bar"><strong>上期已申报记录</strong>上月税款已计提，6 月 1 日办理扣款。金额单位　元</div>'+table(['所属期','税费项目','申报金额','模拟扣款','记账状态','操作'],oldTaxes.map(([n,a],j)=>{
+ const i=32+j;return '<tr class="'+(i===priorFocus?'picked':'')+'"><td>2026-05</td><td>'+n+'</td>'+amt(a)+'<td>'+tag(state.bankOrders?.[i]?'已办理':'待练习',!!state.bankOrders?.[i])+'</td><td>'+tag(...matchTx(i))+'</td><td>'+link('src:'+i,'缴款书')+link('transfer:'+i,'缴款')+link('bill:'+i,'回单')+link('doc:'+i,'填单')+link('v:'+i,'凭证')+'</td></tr>'
+ }).join(''))+hint('按银行对账单重演缴款。月初借记相关税费负债，季度印花税结转至季末。完成后从业务流程第 004 笔继续。'))+
+ wrap('<div class="panelTitle">5 月个税扣缴记录</div>'+table(['姓名','岗位','应发工资','个人社保','专项附加扣除','5 月已扣税额'],staff.map(x=>'<tr><td>'+x.name+'</td><td>'+x.job+'</td>'+[x.pay,x.person,x.extra,r(x.prev-pitDue(4*(x.pay-x.person-x.extra-5000)))].map(amt).join('')+'</tr>').join(''))+taxSlip(priorFocus)+'<div class="bar">'+b('transfer:'+priorFocus,'办理'+slips[priorFocus][1],'blue')+b('doc:'+priorFocus,'填制缴款单')+'</div>')
+}
+function invoicePaper(i){
+ const t=tx[i],d=t.data,sale=sales.includes(i),red=isRed(i),sign=red?-1:1,rate=faceRate(i),base=ticketBase(i),tax=ticketTax(i);
+ const party=n=>'<div><strong>'+n+'</strong><br><small>识别号　'+(n===company?'SIM-3201-CC06':n===shop?'个人消费者，不填':'SIM-NSR-'+pad(slips.findIndex(x=>x[3]===n)+1))+'</small></div>';
+ const category=[10,31,38,41,42].includes(i)?'服务':d.item.startsWith('C1')?'家具':d.item===printer?'办公设备':'纸制品';
+ const row=(item,q,p,a,v)=>'<tr><td>'+item+'</td><td>'+unitFor(i)+'</td><td>'+q+'</td><td>'+p+'</td><td>'+fmt(a)+'</td><td>'+rate+'%</td><td>'+fmt(v)+'</td></tr>';
+ const detail=i===35?row('*办公设备* P2 激光打印机',20,'1,250.00',25000,3250)+row('商业折扣 20%','','',-5000,-650):i===16?row('*纸制品* A4 复印纸',100,'160.00',16000,2080)+row('商业折扣 10%','','',-1600,-208):row('*'+category+'* '+d.item,sign*num(d.q),fmt(base/num(d.q)),sign*base,sign*tax);
+ return '<article class="fp"><div class="fpHead"><span>教学模拟<br>无报销效力</span><h2>电子发票（'+(ordinary.includes(i)?'普通发票':'增值税专用发票')+'）</h2><small>发票号码　'+invNo(i)+'<br>开票日期　'+d.date+'</small></div><div class="fpPart"><b>购买方</b>'+party(sale?d.party:company)+'<b>销售方</b>'+party(sale?company:d.party)+'</div><table>'+th(['项目名称','单位','数量','单价（未税）','金额','税率','税额'])+'<tbody>'+detail+'<tr><td colspan="4">合计</td><td>¥ '+fmt(sign*base)+'</td><td></td><td>¥ '+fmt(sign*tax)+'</td></tr></tbody></table><div class="fpLine">价税合计（大写）　'+(red?'负数　':'')+upper(t.gross)+'　　（小写）¥ '+fmt(sign*t.gross)+'</div><div class="fpLine">备注　'+(red?'红字发票　对应蓝字 '+invNo(blueRef[i]):discount(i)?'同票列明商业折扣，折后结算':[31,41].includes(i)?'普通发票全额计费，不抵扣':slips[i][1])+'　·　关联单据 '+no(i)+'</div><div class="fpLine">开票人　'+(sale?'蒋禾':'供应方开票员')+'　　仅供财税教学，不能查验、报销或抵扣真实税款</div></article>'
+}
+function invoicePage(){
+ const list=invoices.filter(i=>invFilter==='all'||(invFilter==='buy'&&buys.includes(i))||(invFilter==='sale'&&sales.includes(i))||(invFilter==='red'&&isRed(i)));
+ const i=invFocus;
+ return head('发票管理',b('p:0','业务单据')+b('p:8','申报中心')+print)+wrap('<div class="bar"><select id="invFilter" aria-label="发票方向">'+options({all:'全部发票',buy:'收到的发票',sale:'开出的发票',red:'红字发票'},invFilter)+'</select><select id="invPick" aria-label="选择发票">'+list.map(j=>opt(j,invNo(j)+'　'+slips[j][1],i)).join('')+'</select>'+b('flow:'+i,'业务说明')+b('doc:'+i,'填单')+b('v:'+i,'凭证')+(isRed(i)?b('invoice:'+blueRef[i],'原蓝字发票'):'')+'</div>'+invoicePaper(i)+'<div class="bar">'+(annexes[i]?b('src:'+i,'配套附件'):'')+(state.invoice?.[i]?tag(sales.includes(i)?'模拟开票完成':'收票已采集',1):primary('invcheck:'+i,sales.includes(i)?'模拟填开发票':'采集进项发票'))+'<small>票面为已发生业务的教学样张，填开与采集只登记课堂状态，制单、过账与申报请另行办理。</small></div>','invoicePanel')+
+ wrap('<div class="panelTitle">发票台账　'+list.length+' 份　·　金额单位为元</div>'+table(['发票号码','方向','发票种类','往来单位','项目','金额','税额','价税合计','核验状态'],list.map(j=>{
+ const t=tx[j],m=isRed(j)?-1:1;
+ return '<tr><td>'+link('invoice:'+j,invNo(j))+'</td><td>'+(sales.includes(j)?'销项':'取得')+'</td><td>'+(isRed(j)?'红字':'蓝字')+(ordinary.includes(j)?'普票':'专票')+'</td><td>'+t.data.party+'</td><td>'+t.data.item+'</td>'+[ticketBase(j),ticketTax(j),t.gross].map(v=>amt(m*v)).join('')+'<td>'+tag(state.invoice?.[j]?'已复核':'待复核',state.invoice?.[j])+'</td></tr>'
+ }).join(''),'compact'),'noPrint')
+}
+function salaryTable(){
+ return table(['姓名','岗位','应发工资','实物福利','个人社保','代扣个税','实发工资','单位社保'],staff.map(x=>'<tr><td>'+x.name+'</td><td>'+x.job+'</td>'+['pay','gift','person','pit','net','unit'].map(k=>amt(x[k])).join('')+'</tr>').join('')+'<tr class="sum"><td colspan="2">合计</td>'+['pay','gift','person','pit','net','unit'].map(k=>amt(totalPay(k))).join('')+'</tr>','compact')
+}
+function employeeSheet(){
+ return table(['姓名','岗位','身份证号（模拟）','参保基数','月工资','月专项附加扣除','1—5月已扣税'],staff.map((x,j)=>'<tr><td>'+link('person:'+j,x.name)+'</td><td>'+x.job+'</td><td>'+x.id+'</td>'+[x.base,x.pay,x.extra,x.prev].map(n=>'<td class="num">'+fmt(n)+'</td>').join('')+'</tr>').join(''),'compact')
+}
+function payPage(){
+ const x=staff[empFocus];
+ const views=[employeeSheet()+hint('五人均为自 1 月起连续任职的居民个人。本例老板按任职经理领取工资。所有姓名与证件号码虚构，系统拒绝使用真实证件办理申报。'),
+ '<div class="paperTitle">6 月工资结算表</div>'+salaryTable()+hint('现金工资与非现金福利分别记账。每人领用 2 套茶具，合计公允价值 452 元，合并计税，不重复发放。工资凭结算表和银行代发清单入账，无增值税发票。')+'<div class="bar">'+[26,27,28,29].map(i=>b('doc:'+i,slips[i][1])).join('')+b('bill:28','代发回单')+'</div>',
+ '<div class="bar"><select id="empPick" aria-label="选择员工">'+staff.map((a,i)=>opt(i,a.name,empFocus)).join('')+'</select></div><div class="paystub"><h2>个人工资条　2026 年 6 月</h2><p>'+x.name+'　'+x.job+'　'+x.id+'</p>'+table(['收入与扣款项目','金额（元）'],[['应发现金工资',x.pay],['非现金福利（已发放）',x.gift],['本期计税收入',x.income],['代扣个人社保',x.person],['本月个税',x.pit],['实发工资',x.net]].map(([n,a])=>'<tr><td>'+n+'</td>'+amt(a)+'</tr>').join(''))+'<p>石金银行　代发教学户 SIM-GZ-'+pad(empFocus+1)+'</p></div>'];
+ return head('工资与人员档案',b('p:14','个税扣缴')+b('p:15','社保费申报')+print)+wrap('<div class="tabbar">'+['人员档案','工资结算表','个人工资条'].map((n,j)=>b('salary:'+j,n,j===payTab?'active':'')).join('')+'</div><div class="pad">'+views[payTab]+'</div>')
+}
+const payrollKeys={3:['income','person','extra','taxable','pit'],4:['base','unit','person']};
+const payrollTitles={3:['本期收入','本期个人社保','专项附加扣除','累计应纳税所得额','本月应扣个税'],4:['缴费基数','单位负担','个人负担']};
+function payrollGrid(k,values,locked){
+ return table(['姓名','身份证号（模拟）',...payrollTitles[k]],staff.map((x,j)=>'<tr><td>'+x.name+'</td><td>'+x.id+'</td>'+payrollKeys[k].map((key,l)=>{
+ const id='f'+k+'_'+j+'_'+key;
+ return locked?'<td class="num">'+fmt(values[id])+'</td>':'<td class="edit">'+input('wage.'+id,values[id],x.name+payrollTitles[k][l],'inputmode="decimal" maxlength="13"')+'</td>'
+ }).join('')+'</tr>').join('')+(locked?'<tr class="sum"><td colspan="2">合计</td>'+payrollKeys[k].map(key=>amt(sumMoney(staff.map((_,j)=>num(values['f'+k+'_'+j+'_'+key]))))).join('')+'</tr>':''),'compact')
+}
+function wagePage(k){
+ const pit=k===3,done=receipt(k);
+ const info=pit?table(['姓名','前5月收入','累计减除费用（至6月）','前5月社保','前5月专项附加扣除','前5月已扣税'],staff.map(x=>'<tr><td>'+x.name+'</td>'+[x.pay*5,30000,x.person*5,x.extra*5,x.prev].map(a=>'<td class="num">'+fmt(a)+'</td>').join('')+'</tr>').join(''),'compact')+hint('本期收入含每人茶具福利 452 元。1—5 月每人各月工资、社保及专项附加扣除同 6 月，无其他扣除。按累计收入减累计减除费用、个人社保和专项附加扣除，最低为零。本例累计所得额不超过 36,000 元按 3%，超出至 144,000 元按 10% 减 2,520 元，再扣除前期已预扣税额。'):
+ table(['险种','单位费率','个人费率','基数合计','单位金额','个人金额'],insRates.map(([n,u,p])=>'<tr><td>'+n+'</td><td>'+u+'%</td><td>'+p+'%</td>'+[totalPay('base'),totalPay('base')*u/100,totalPay('base')*p/100].map(amt).join('')+'</tr>').join(''),'compact')+hint('按档案中的月缴费基数逐人计算各险种，按分四舍五入再合计。以上费率为课堂设定，未模拟公积金、大病补助等其他项目，不作为南京实际缴费依据。');
+ return head(pit?'自然人电子税务局 · 扣缴端':'社保费管理 · 单位客户端',b('salary:1','工资结算表')+b('p:9','申报记录')+print)+wrap('<div class="bar">'+company+'　2026 年 6 月　'+tag(done?'已受理':'待申报',!!done)+'</div><div class="pad"><div class="paperTitle">'+(pit?'工资薪金所得扣缴申报表':'职工社会保险费申报表')+'</div>'+payrollGrid(k,done?done.data:state.wage,!!done)+'<div class="foot">'+(done?b('viewreceipt:'+state.receipts.indexOf(done),'查看模拟回执'):b('wageImport:'+k,'从工资表带入基础数据')+b('wageCheck:'+k,'校验')+primary('wageSubmit:'+k,'确认申报'))+'</div></div>','tax')+wrap('<div class="panelTitle">'+(pit?'累计预扣资料':'险种费率及汇总')+'</div>'+info+'<div class="bar">'+b('salary:0','人员及基数')+b('v:'+(pit?28:29),'关联凭证')+'</div>')
+}
+function validateWage(k,submit){
+ if(receipt(k))return;
+ const rated=markQuiet('wage_'+k);
+ const issues=[];
+ staff.forEach((x,j)=>payrollKeys[k].forEach((key,l)=>{
+ const id='f'+k+'_'+j+'_'+key,v=state.wage[id];
+ if(!good(v)||num(v)!==x[key])issues.push(x.name+'　'+payrollTitles[k][l]+(!good(v)?' 未填或格式错误':' 与核算资料不符'))
+ }));
+ if(rated?.complete&&(issues.length||!submit))return openGrade('wage_'+k);
+ if(issues.length)return show('申报校验',issues.map(x=>'<p>'+x+'</p>').join(''));
+ const pay=k===3?pitTotal:insTotal;
+ if(!submit)return show('校验通过','5 人　'+taxNames[k]+'　合计 ¥ '+fmt(pay));
+ ask('确认模拟申报',taxNames[k]+'　2026 年 6 月　5 人<br>合计 ¥ '+fmt(pay)+'<br>只保存模拟回执，无真实申报或扣款。','提交并查看回执',()=>{
+ const data={};for(const [id,v] of Object.entries(state.wage))if(id.startsWith('f'+k+'_'))data[id]=v;
+ state.receipts.push({kind:k,time:new Date().toLocaleString('zh-CN'),who:'蒋禾',pay,data,void:false});go(9);receiptPage(state.receipts.length-1)
+ })
+}
+function deskAction(cmd,i){
+ if(cmd==='invoice'){invFilter='all';invFocus=i;go(12)}
+ if(cmd==='invcheck')invoiceEntry(i)
+ if(cmd==='person'){payTab=2;empFocus=i;go(13)}
+ if(cmd==='salary'){payTab=i;go(13)}
+ if(cmd==='wageImport'&&!receipt(i)){
+ staff.forEach((x,j)=>payrollKeys[i].slice(0,i===3?3:1).forEach(k=>state.wage['f'+i+'_'+j+'_'+k]=String(x[k])));paint();say('已读取基础数据，请计算并填列其余栏次')
+ }
+ if(cmd==='wageCheck'||cmd==='wageSubmit')validateWage(i,cmd==='wageSubmit')
+}
+
+function stockSheet(){
+ return wrap('<div class="panelTitle">商品收发存明细　·　分品种计算</div>'+table(['商品','单位','期初','采购','购退','销售','销退','结存量','平均单价','销售成本','期末金额'],stockData.map((z,j)=>'<tr>'+z.slice(0,7).map(x=>'<td>'+x+'</td>').join('')+z.slice(7).map((_,l)=>edit('work','sku'+j+'_'+l,z[0]+['结存','平均单价','销售成本','期末金额'][l])).join('')+'</tr>').join(''),'compact')+'<div class="bar">'+b('checkstock','核对收发存')+b('sumstock','将核对结果带入底稿')+'<small>办公椅期初成本 36,000 元。打印机未税进价 1,000 元，复印纸 100 元，茶具已全部发放。</small></div>','tax')
+}
+function verifyStock(copy){
+ const rated=markQuiet('stock_0');if(!copy&&rated?.complete)return openGrade('stock_0');
+ let errors=[];
+ stockData.forEach((z,j)=>z.slice(7).forEach((v,l)=>{
+ const value=state.work['sku'+j+'_'+l];if(!good(value)||num(value)!==v)errors.push(z[0]+'　'+['期末数量','平均单价','销售成本','期末金额'][l])
+ }));
+ if(errors.length)return show('请核对商品收发存',errors.join('<br>'));
+ if(copy&&!frozen()){[320,192.5,208400,101600].forEach((n,j)=>state.work[j]=String(n));paint()}
+ say('三种商品数量及金额核对一致')
+}
+function printPay(){
+ return '<h1>澄川商贸　2026 年 6 月工资与社保明细</h1><p>教学模拟　所有证件均为虚构编号。工资以结算表和银行回单入账。</p>'+employeeSheet()+'<h2>工资结算表</h2>'+salaryTable()+'<p>每人另发 2 套茶具，按 452 元并入当月收入。本月个税 '+fmt(pitTotal)+' 元，代发金额 '+fmt(netPay)+' 元。</p><h2>五险缴费清单</h2>'+table(['险种','单位费率','个人费率','单位金额','个人金额'],insRates.map(([n,a,b])=>'<tr><td>'+n+'</td><td>'+a+'%</td><td>'+b+'%</td>'+amt(totalPay('base')*a/100)+amt(totalPay('base')*b/100)+'</tr>').join(''))+'<p>费率由课堂设定。单位负担 '+fmt(employer)+' 元，个人负担 '+fmt(personal)+' 元。合计 '+fmt(insTotal)+' 元。</p>'
+}
+
+// 一张业务单配一张模拟发票，开具练习与已发生的原始资料分开保存。
+function invoiceEntry(i,msg=''){
+ const t=tx[i],isSale=sales.includes(i),red=isRed(i);
+ const fields=state.billDraft??={};
+ const data=fields[i]??={};
+ const choice=(k,n,opts)=>'<label>'+n+'<select aria-label="'+n+'" data-path="billDraft.'+i+'.'+k+'">'+opt('','请选择',data[k])+opts.map(a=>opt(a,a,data[k])).join('')+'</select></label>';
+ const fill=(k,n)=>field(n,'billDraft.'+i+'.'+k,data[k],false,'maxlength="24"');
+ show(isSale?(red?'红字发票填开':'蓝字发票填开'):'进项发票采集',
+ '<p>'+no(i)+'　'+t.data.date+'　'+t.data.summary+'</p><p>'+slips[i][4]+'</p>'+
+ '<div class="formgrid">'+choice('party',isSale?'购买方':'销售方',[...new Set((isSale?sales:buys).map(j=>slips[j][3]))])+
+ choice('type','发票种类',['专用发票','普通发票'])+choice('item','货物或服务',[...new Set(invoices.map(j=>spec[j][1]))])+
+ fill('qty','数量（'+unitFor(i)+'）')+fill('unit','不含税单价（折扣前）')+choice('rate','票面税率',['13%','6%','1%'])+
+ (discount(i)?fill('discount','不含税折扣金额'):'')+fill('net','不含税净额')+fill('vat','票面税额')+fill('gross','价税合计')+
+ (red?choice('origin','关联蓝字发票',(isSale?sales:buys).filter(x=>!isRed(x)).map(invNo)):'')+'</div>'+
+ hint(red?'退回数量、金额请填绝对值，预览自动显示负数。请选中原蓝字发票。':'含税单价须先换算为不含税单价。商业折扣在同票金额栏另列。')+
+ (msg?hint(msg,true):'')+'<div class="actions">'+b('close','暂存退出')+b('grade:inv_'+i,'评分与答案解析','line')+primary('issue:'+i,isSale?'确认模拟开具':'确认采集')+'</div>')
+}
+function invoiceErrors(i,data){
+ const t=tx[i],base=ticketBase(i),vat=ticketTax(i);
+ const wrong=[];
+ const values={qty:num(t.data.q),unit:i===35?1250:i===16?160:r(base/num(t.data.q)),net:base,vat,gross:t.gross};
+ if(discount(i))values.discount=discount(i);
+ for(const [k,v] of Object.entries(values))if(!good(data[k])||num(data[k])!==v)wrong.push(({qty:'数量',unit:'单价',net:'净额',vat:'税额',gross:'价税合计',discount:'折扣金额'})[k]);
+ if(data.party!==t.data.party)wrong.push('往来单位');
+ if(data.type!==(ordinary.includes(i)?'普通发票':'专用发票'))wrong.push('发票种类');
+ if(data.item!==t.data.item)wrong.push('货物或服务');
+ if(data.rate!==String(faceRate(i))+'%')wrong.push('税率');
+ if(isRed(i)&&data.origin!==invNo(blueRef[i]))wrong.push('原蓝字发票');
+ return wrong
+}
+function issueInvoice(i){
+ const wrong=invoiceErrors(i,state.billDraft[i]),rated=markQuiet('inv_'+i);
+ if(wrong.length&&rated?.complete)return openGrade('inv_'+i);
+ if(wrong.length)return invoiceEntry(i,'请核对'+wrong.join('、'));
+ state.invoice[i]=true;invFocus=i;go(12);markAfterSave(['inv_'+i]);say(sales.includes(i)?'模拟发票已开具':'发票采集完成')
+}
+
+const annexes={
+ 35:['采购验收入库联','采购与仓储部','CG05　锦川数字设备公司',[
+ ['货物','P2 激光打印机　20 台　验收合格 20 台'],['原价及折扣','1,250.00 × 20　　同票折扣 20%'],['合同金额','折后未税 20,000.00　税额 2,600.00'],['入库仓位','设备库 P-02　现购，银行付清']]],
+ 36:['办公用品领用清单','行政部','LY-06　办公用品',[
+ ['领用构成','每包含文件夹 2 个、签字笔 12 支及标签 1 盒'],['领用情况','行政 4 包　财务 4 包　经理室 2 包'],['价格','10 包 × 50.00 元　税款 65.00 元'],['用途','当月办公耗用，领用完毕']]],
+ 37:['市内因公用车申请单','财务部','JT-06　银行及仓库核对',[
+ ['申请人','沈知夏　出纳'],['时间','6 月 14 日 08:35 至 09:24'],['路线','公司 → 开户行 → 江北仓库'],['结算','个人垫付，附不记名出租汽车客票 1 张']]],
+ 38:['会议通知与签到记录','行政部','HY-06　季度供应链协调会',[
+ ['时间地点','6 月 16 日 09:00—16:30　栖湖会务中心 203 室'],['议程','二季度供货复盘、售后退换货及三季度备货'],['签到 12 人','陈予宁、蒋禾、周可安、林沐青、许凌、邹然、沈苇、钱芳、杨启、陈明、曹悦、华桐'],['费用明细','场地 1,600 元，投影及音响 400 元，税款 120 元。无餐饮']]],
+ 41:['业务招待审批单','经理室','ZD-06　区域经销洽谈',[
+ ['活动日期','2026 年 6 月 17 日'],['人数及用途','外部客户 4 人、陪同 2 人，洽谈打印机区域经销'],['经办人','周可安　餐饮费预算上限 900 元'],['发票','禾庭餐饮公司　含税 888 元　餐费不抵扣']]],
+ 42:['广告投放验收单','市场业务组','GG-06　打印机新品推广',[
+ ['投放期间','6 月 12 日至 19 日　渠道首页展示'],['验收内容','宣传图 2 套，广告位 1 个，展示报告已交付'],['结算依据','服务净额 3,000.00 元，增值税 180 元'],['验收意见','完成约定投放，费用当月结清']]],
+ 44:['助学捐赠审批记录','经理室','JZ-06　青禾公益基金会',[
+ ['用途','困难学生学习用品专项资助'],['渠道核对','本教学案例假定受赠单位本年度具备相应资格'],['审批结果','捐赠货币资金 2,000 元，银行转账，取得公益票据']]],
+ 47:['流动资金借款合同摘要','石金银行 · 贷款业务部','SJ-DK-2026-01',[
+ ['借款人',company],['合同期','2026 年 1 月 1 日至 12 月 31 日'],['计息条款','年利率 3.6%，按月计息，3、6、9、12 月末付息，到期还本'],['本金','人民币 100,000 元。本合同为期初存量贷款，6 月不重复放款']]]
+};
+function annex(i){
+ if(!annexes[i])return '';
+ const [title,issuer,ref,rows]=annexes[i];
+ return proof(title,issuer,i===47?'01':slips[i][0],'ATT-'+pad(rank(i)+1),[['事项',ref],...rows,['经办及复核','周可安　/　蒋禾　　审批　陈予宁']],i===47?100000:tx[i].gross).replace(i===47?'2026-06-01':'____','2026-01-01')
+}
+function otherProofs(){
+ return '<h1>费用、捐赠与季度结息附件</h1><p>江苏澄川商贸有限公司　2026 年 6 月　仅限教学</p>'+order.filter(i=>i>=35&&i!==45).map(i=>(invoices.includes(i)?'':quarterProof(i))+annex(i)).join('')
+}
+function tripTicketsWide(){
+ return '<section class="tripSet">'+[4,0,1,2,3].map(travelTicket).join('')+'</section>'
+}
+function activityPrint(){
+ return '<h1>差旅费报销资料　CL06</h1><p>按批复与四张票据填单。公司补助标准按自然日计算，机票所含民航发展基金单列。</p>'+tripTicketsWide()+'<div class="blankTrip">'+tripForm()+'</div>'
+}
+
+
+function travelTicket(j){
+ if(j!==0&&j!==1)return basicTicket(j);
+ const rail=j===1,date=rail?'13':'11',ref=rail?'SIM-RAIL-0613-019':'SIM-AIR-0611-032';
+ const route=rail?['北京南','Beijingnan','G·模拟613','南京南','Nanjingnan']:['南京禄口','NKG · T2','SJ·模拟0611','北京首都','PEK · T3'];
+ const fields=rail?[['开车时间','06 月 13 日 15:08'],['席别','二等座'],['车厢座号','07 车 09D'],['票价','¥ 545.00'],['不含税金额','500.00'],['税率 / 税额','9%　45.00']]:[['起飞时间','06 月 11 日 07:35'],['到达时间','当日 09:45'],['舱位','经济舱 Y'],['票价（含税）','1,040.00'],['燃油附加（含税）','50.00'],['民航发展基金','50.00'],['计税金额','1,000.00'],['税率 / 税额','9%　90.00'],['合计','¥ 1,140.00']];
+ return '<article class="ticket '+(rail?'railway':'plane')+'"><div class="tickTop"><strong>'+(rail?'铁路客运　/　RAIL':'云际航空　/　DOMESTIC')+'</strong><span>教学模拟 · 禁止报销</span></div><h2>电子发票（'+(rail?'铁路电子客票':'航空运输电子客票行程单')+'）</h2><div class="tickMeta"><span>'+ref+'</span><span>开票日期　2026-06-'+date+'</span></div><div class="routeLine">'+
+ '<div><b>'+route[0]+'</b><small>'+route[1]+'</small></div><div>'+route[2]+'<div class="routeArrow"></div></div><div><b>'+route[3]+'</b><small>'+route[4]+'</small></div></div>'+
+ '<div class="pax">旅客　周可安　<span>'+staff[3].id+'</span></div><div class="travelCells">'+fields.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div><div class="pax">购买方　'+company+'<br>纳税人识别号　SIM-3201-CC06</div><div class="tickMeta"><span>'+(rail?'华东铁路客运 · 教学联':'云际航空 · 教学联')+'</span><span>'+(rail?'已乘车':'已乘机')+'　/　仅供实训</span></div></article>'
+}
+
+kinds.push('期初明细','项目核算','差旅报销');
+const auxOpening={1122:[45200,0,0,0,11300],2202:[-33900,0,0,-11300]};
+let auxCode=1122,auxPos=-1,priorFocus=32;
+function auxSelect(i,x,k,locked){
+ const list=auxNames[x.code];
+ if(!list||i===closeLast)return '';
+ return '<select class="auxPick" aria-label="辅助项目 '+(k+1)+'" data-path="v.'+i+'.rows.'+k+'.aux" '+(locked?'disabled':'')+'>'+opt('','选择'+(+x.code===1122?'客户':+x.code===2202?'供应商':'费用明细'),x.aux)+list.map(n=>opt(n,n,x.aux)).join('')+'</select>'
+}
+function splitOpening(k){
+ if(auxOpening[k])return auxNames[k].map((n,j)=>[n,auxOpening[k][j]]).filter(x=>x[1]);
+ const sub={1002:[['石金银行 · SJ-CC-001',300000]],1405:[['C1 办公椅　200 把 × 180 元',36000],['茶具　10 套 × 200 元',2000]],1132:[['国债一至五月应收利息',1000]],1501:[['2025-06 记账式国债本金',100000]],1601:[['管理设备原值',120000]],1602:[['管理设备累计折旧',-20000]],2001:[['石金银行流动资金贷款',-100000]],2231:[['4 月应付利息',-300],['5 月应付利息',-300]],222106:[['4—5 月合同印花税',-150]]};
+ return sub[k]||[[k.startsWith('222')?'5 月 · '+accounts[k]:accounts[k],opening[k]]]
+}
+function openPage(){
+ let debit=0,credit=0;
+ const rows=Object.keys(opening).map(k=>{
+ const lines=splitOpening(k);
+ return lines.map(([name,v],j)=>{
+ debit=r(debit+Math.max(0,v));credit=r(credit+Math.max(0,-v));
+ return '<tr><td>'+k+'·'+pad(j+1)+'</td><td>'+link('detail:'+k,accounts[k])+'</td><td>'+(auxOpening[k]?link('aux:'+k+':'+auxNames[k].indexOf(name),name):name)+'</td>'+amt(Math.max(0,v))+amt(Math.max(0,-v))+'</tr>'
+ }).join('')
+ }).join('');
+ return head('期初二级余额',b('p:18','项目核算')+b('p:3','科目余额表')+print)+wrap('<div class="bar">2026 年 6 月 1 日　结转自 5 月末　'+tag(debit===credit?'试算平衡':'不平衡',debit===credit)+'</div>'+table(['明细编码','科目','项目 / 明细','期初借方','期初贷方'],rows+'<tr class="sum"><td colspan="3">合计</td>'+amt(debit)+amt(credit)+'</tr>','compact')+hint('明细编码为本账套内部索引。选择客户或供应商可查看往来项目账，点击科目可查看总账发生额。'))
+}
+function auxDetail(code,index){
+ const name=auxNames[code][index],begin=auxOpening[code]?.[index]||0;
+ let d=0,c=0,end=begin,entries=[];
+ for(const [id,v] of posted())if(+id!==closeLast)for(const line of v.rows)if(+line.code===+code&&line.aux===name){
+ d=r(d+num(line.d));c=r(c+num(line.c));end=r(begin+d-c);
+ entries.push([v.date,id,line,end])
+ }
+ return {begin,d,c,end,entries,name}
+}
+const signed=n=>n===0?'平　0.00':(n<0?'贷　':'借　')+fmt(Math.abs(n));
+function projectPage(){
+ const all=auxNames[auxCode].map((_,j)=>auxDetail(auxCode,j)),row=all[auxPos];
+ const rows=all.map((a,j)=>'<tr><td>'+link('aux:'+auxCode+':'+j,a.name)+'</td><td>'+signed(a.begin)+'</td>'+amt(a.d)+amt(a.c)+'<td>'+signed(a.end)+'</td></tr>').join('');
+ return head('项目核算',b('p:17','期初明细')+b('detail:'+auxCode,'科目明细账')+print)+wrap('<div class="bar">项目类别<select id="auxCode" aria-label="项目类别">'+Object.keys(auxNames).map(k=>opt(k,accounts[k]+(+k===1122?' · 客户':+k===2202?' · 供应商':' · 费用项目'),auxCode)).join('')+'</select>　仅包含已过账业务，费用按损益结转前列示。</div>'+table(['客户 / 供应商 / 费用项目','期初','借方发生','贷方发生','期末'],rows+'<tr class="sum"><td>合计</td><td>'+signed(sumMoney(all.map(a=>a.begin)))+'</td>'+amt(sumMoney(all.map(a=>a.d)))+amt(sumMoney(all.map(a=>a.c)))+'<td>'+signed(sumMoney(all.map(a=>a.end)))+'</td></tr>'))+
+ (row?wrap('<div class="panelTitle">'+row.name+'　·　项目明细　　期初 '+signed(row.begin)+'</div>'+table(['日期','凭证','业务摘要','借方','贷方','余额'],row.entries.map(([date,id,x,end])=>'<tr><td>'+date+'</td><td>'+link('v:'+id,vn(+id))+'</td><td>'+esc(x.summary)+'</td>'+amt(num(x.d))+amt(num(x.c))+'<td>'+signed(end)+'</td></tr>').join(''))+(!row.entries.length?empty('此项目本期暂无已过账业务'):'')):hint('点击项目名称，联查余额、往来明细及凭证。'))
+}
+function routeBiz(i){
+ if(priorTax(i)){priorFocus=i;go(16);return}
+ if(i===45){go(19);return}
+ if(invoices.includes(i)){invFilter='all';invFocus=i;go(12);return}
+ if(i===26||i===28){payTab=1;go(13);return}
+ if(i===27||i===29){go(15);return}
+ if(settle.includes(i)||[46,48,49].includes(i)){bankSelection=i;bankMode='receipt';go(10);return}
+ doc=i;go(0,'doc')
+}
+const trail=[];
+let rendered=null,restoring=false;
+const position=()=>({page,screen,doc,current,sub,detail,status,filter,flowIndex,bankSelection,bankMode,payment,bankFilter,invFocus,invFilter,payTab,empFocus,auxCode,auxPos,ticketIndex,priorFocus});
+function remember(){
+ const next=position();
+ if(!restoring&&rendered&&JSON.stringify(rendered)!==JSON.stringify(next)){
+ trail.push({route:rendered,y:window.scrollY});if(trail.length>80)trail.shift()
+ }
+ rendered=next;
+ $('back').disabled=!trail.length&&page===11;
+}
+function returnPage(){
+ const prev=trail.pop();
+ restoring=true;
+ if(prev){
+ ({page,screen,doc,current,sub,detail,status,filter,flowIndex,bankSelection,bankMode,payment,bankFilter,invFocus,invFilter,payTab,empFocus,auxCode,auxPos,ticketIndex,priorFocus}=prev.route);
+ }else{page=11;screen='main'}
+ paint();restoring=false;window.scrollTo(0,prev?.y||0)
+}
+function resetTrail(){rendered=null;trail.length=0}
+function financeNotes(){
+ return wrap('<div class="panelTitle">本月损益补充资料　·　按过账数据汇总</div>'+table(['科目','结转前净额','核算说明'],otherCodes.map((code,j)=>{
+ const n=sumMoney(posted().flatMap(([i,v])=>+i===closeLast?[]:v.rows.filter(x=>+x.code===code).map(x=>num(x.d)-num(x.c))));
+ return '<tr><td>'+link('detail:'+code,accounts[code])+'</td>'+amt(code===6111?-n:n)+'<td>'+['本期广告费','借款利息减存款利息','罚款与公益捐赠','本月国债利息，不含前期应收'][j]+'</td></tr>'
+ }).join(''),'compact')+hint('本年 1—5 月累计利润 235,441.14 元，已含国债收益 1,000 元。6 月另确认国债收益 200 元。季度预缴从累计利润减去累计国债免税收入。罚款、招待费、公益捐赠等按课堂约定留待年度汇算复核。'))
+}
+
+// 本账套的核对依据独立于学习者的填表数据。
+const workKey=[320,192.5,208400,101600,299155.57,71028,64300,335900,63524,127500,335900,43667,36300,260,7627,533.89,228.81,152.54,513500,154.05,304.05,57486.71,291727.85,27931.96,36778.25];
+const workSteps=[
+ '办公椅期初 200 ＋ 采购 1,000 － 发出 900 ＋ 退回 20 ＝ 320 把。',
+ '（期初 36,000 ＋ 第一批 95,000 ＋ 第二批 100,000）÷ 1,200 把。',
+ '办公椅 880 × 192.50 ＋ 打印机 24 × 1,000 ＋ 复印纸 150 × 100。',
+ '办公椅 61,600 ＋ 打印机 36,000 ＋ 复印纸 4,000。茶具已发放。',
+ '石金银行期初 300,000 元加本月收款减本月付款。应核对 38 笔流水，包含上月税款。',
+ '瑞安公司未收 59,728 元，加新橙图文期初未收 11,300 元。',
+ '青山家具厂未付 53,000 元，加春禾纸品期初未付 11,300 元。',
+ '专票净销售额 239,500 ＋ 普票净销售额 96,400。预收款交货前不重复确认。',
+ '工资 38,500 ＋ 单位社保 9,945 ＋ 福利 2,260 ＋ 系统 3,000 ＋ 折旧 2,000 ＋ 保洁 1,000 ＋ 办公 500 ＋ 交通 90 ＋ 会议 2,000 ＋ 工会 770 ＋ 招待 888 ＋ 差旅 2,571。',
+ '335,900 － 208,400。毛利尚未扣减期间费用。',
+ '239,500 ＋ 96,400。红字销售冲减，商业折扣按同票折后价。',
+ '335,900 × 13%。本例商品销售适用同一税率。',
+ '专票净进项 36,165 ＋ 航空 90 ＋ 铁路 45。保洁、餐饮、住宿普票及不记名出租车票未抵扣。',
+ '外购茶具转作职工福利，10 套 × 200 × 13%。',
+ '销项 43,667 －（进项 36,300 － 转出 260），无上期留抵。',
+ '实际缴纳增值税 7,627 × 7%，本例按市区税率。',
+ '7,627 × 3%，计算教育费附加。','7,627 × 2%，计算地方教育附加。',
+ '采购净额 95,000 ＋ 100,000 ＋ 40,000 ＋ 19,000 ＋ 20,000，加销售合同 185,600 ＋ 14,400 ＋ 7,500 ＋ 32,000。门店零售不重复计入。',
+ '513,500 × 0.03%，仅计提本月部分。','4—5 月合同 500,000 加 6 月 513,500，合计乘万分之三。前期已提 150 元一并申报。',
+ '335,900 － 208,400 － 管理费用 63,524 － 广告 3,000 － 财务费用净额 120 － 营业外支出 2,500 ＋ 投资收益 200 － 附加 915.24 － 印花税 154.05。',
+ '累计利润 235,441.14 ＋ 57,486.71 － 半年国债免税利息 1,200。',
+ '291,727.85 × 25% 四舍五入至分，再扣除一季度已预缴的 45,000。',
+ '7,627 ＋ 915.24 ＋ 304.05 ＋ 27,931.96。个税、社保单独申报。'
+];
+const formKey={
+ special:239500,specialTax:31135,retail:96400,retailTax:12532,
+ cnt:9,cost:282500,travelN:2,travelBase:1500,travelVAT:135,input:36300,welfare:260,
+ sales:335900,goods:335900,output:43667,deduct:36300,prior:0,transfer:260,available:36040,used:36040,due:7627,carry:0,dueAll:7627,vat:7627,
+ base:7627,city:533.89,edu:228.81,local:152.54,early:500000,month:513500,quarter:1013500,stamp:304.05,
+ profit:292927.85,bond:1200,actual:291727.85,incomeTax:72931.96,cut:0,paid:45000,cit:27931.96
+};
+const formSteps={
+ special:'办公椅净批发 185,600 ＋ 折后复印纸 14,400 ＋ 预售已交付打印机 32,000 ＋ 赊销复印纸 7,500。',specialTax:'专票净销售额 239,500 × 13%。',
+ retail:'门店办公椅 90,000 ＋ 打印机净售 4 台 × 1,600。',retailTax:'普票净销售额 96,400 × 13%。',
+ cnt:'本例按蓝字专票数统计，5 张货物采购、系统、办公用品、会议、广告各 1 张。退货红票冲减金额。',cost:'购进货物净额 274,000，另加服务和办公品 8,500。客票另列。',travelN:'实名航空行程单、铁路电子客票各 1 张。',travelBase:'机票计税金额 1,000 ＋ 铁路 500。民航发展基金单列。',travelVAT:'票面税额 90 ＋ 45。',input:workSteps[12],welfare:workSteps[13],
+ sales:workSteps[10],goods:'本例主营销售全部是货物，等于第 1 栏。',output:'31,135 ＋ 12,532，来自销售明细。',deduct:'取进项明细合计，转出在第 14 栏填写。',prior:'期初无增值税留抵，显式填写 0。',transfer:workSteps[13],available:'36,300 ＋ 0 － 260。',used:'按可抵扣额和销项税额中较小者填写。',due:'43,667 － 36,040。',carry:'36,040 － 36,040，无留抵。',dueAll:'没有其他计税项目，取应纳税额。',vat:'本例无预缴，按应纳税额合计填写。',
+ base:'取主表第 34 栏，不包含月初缴纳的上月税款。',city:workSteps[15],edu:workSteps[16],local:workSteps[17],
+ early:'期初资料列明 4 月和 5 月合同计税金额。',month:workSteps[18],quarter:'500,000 ＋ 513,500，季度合计。',stamp:workSteps[20],
+ profit:'1—5 月累计 235,441.14 ＋ 本月 57,486.71。',bond:'一至五月已计提 1,000 ＋ 六月新增 200。',actual:workSteps[22],incomeTax:'291,727.85 × 25%，保留两位小数。',cut:'案例未设置减免税额，填 0。',paid:'第一季度已实际预缴 45,000 元。',cit:workSteps[23]
+};
+const closeKeys=[
+ [[6401,208400],[1405,0,208400]],
+ [[6403,1069.29],[222103,0,533.89],[222104,0,228.81],[222105,0,152.54],[222106,0,154.05]],
+ [[22210104,7627],[222102,0,7627]],
+ [[6801,27931.96],[222107,0,27931.96]],
+ [[6001,335900],[6111,200],[6401,0,208400],[6403,0,1069.29],[6601,0,3000],[6602,0,63524],[6603,0,120],[6711,0,2500],[6801,0,27931.96],[4103,0,29554.75]]
+];
+const closeSteps=[workSteps[2],'三项附加 915.24 ＋ 本月印花税 154.05，4—5 月计提额不能重复入账。',workSteps[14],workSteps[23],'借记收入与收益，贷记成本、税费和各项支出。57,486.71 － 27,931.96 ＝ 29,554.75 元，转入本年利润。'];
+const tripSteps=['票价 1,040 ＋ 燃油附加 50 ＋ 民航发展基金 50。','按铁路电子客票票价。','按北京出租车票，不含另外的市内交通费。','两晚 × 含税房价 318。','6 月 11 日至 13 日，首尾都计入。','按本公司出差审批标准。','3 天 × 100 元。','航空 90 ＋ 铁路 45，按票面税额。','2,706 － 可抵扣进项 135。','1,140 ＋ 545 ＋ 85 ＋ 636 ＋ 300，无预借款。'];
+const tasks={
+ doc:['业务单据',10,order.filter(i=>i!==45)],
+ inv:['发票填开与采集',8,invoices],
+ bank:['银行付款与缴款',6,bankIds.filter(i=>cashMap[i]<0)],
+ trip:['差旅报销',6,[45]],
+ v:['日常记账凭证',25,order],
+ stock:['存货与月末核算',8,[0,1]],
+ tax:['税费计算底稿',12,[0]],
+ end:['期末计提与结转',5,[0,1,2,3,4]],
+ wage:['个税与社保申报',8,[3,4]],
+ form:['企业纳税申报',12,[0,1,2,3,4,5]]
+};
+const marks=Object.entries(tasks).flatMap(([type,[group,weight,ids]])=>ids.map(i=>({
+ type,group,i,key:type+'_'+i,max:weight/ids.length,
+ title:type==='stock'?['分品种收发存','月末核算底稿'][i]:type==='tax'?group:type==='form'?tabs[i]:type==='wage'?taxNames[i]:type==='end'?vn(N+i)+' '+stockLabels[i]:(type==='v'?vn(i):type==='inv'?invNo(i):type==='bank'?tx[i].ref:no(i))+' '+slips[i][1]
+})));
+const markMap=Object.fromEntries(marks.map(x=>[x.key,x]));
+function normAnswer(v){return String(v??'').normalize('NFKC').trim().replace(/\s+/g,'')}
+function compareLesson(m){
+ const {type,i}=m,t=tx[i],rows=[],notes=[];
+ const check=(label,value,answer,why,kind='text',correct=null)=>{
+ const entered=normAnswer(value)!=='',numeric=kind==='num',valid=numeric&&entered&&good(value);
+ const ok=entered&&(correct??(numeric?valid&&num(value)===answer:normAnswer(value)===normAnswer(answer)));
+ rows.push({label,value:entered?(valid?fmt(value):String(value)):'未填写',answer:numeric?fmt(answer):String(answer),why,ok,entered})
+ };
+ const amount=(label,value,answer,why)=>check(label,value,answer,why,'num');
+ const required=(label,value,example)=>check(label,value,example,'文字表达可不同，系统只检查是否填写，由教师复核内容。','text',true);
+ if(['doc','inv','v','bank'].includes(type))notes.push(...actionsByDay[i].slice(1));
+ if(type==='doc'){
+ const d=state.docs[i]||{},s=t.data;
+ check('业务日期',d.date,s.date,'按本次业务发生日期，区分发票日与后续结算日。');
+ check('往来单位 / 部门',d.party,s.party,'按原始附件登记，避免串户。');check('商品或费用',d.item,s.item,'使用账套项目名称。');
+ amount('数量',d.q,+s.q,'按业务单数量填写，退货单填正数量。');
+ amount(rateInc(i)?'含税单价':'单价 / 金额',d.p,+s.p,discount(i)?'使用折扣后的单价。':rateInc(i)?'本单为含税输入，系统计算价税分离。':'按业务资料的价格口径填写。');
+ amount('本单税率（%）',d.rate,+s.rate,i===11?'原抵扣税率，领用时转出。':+s.rate?'使用票面适用税率。':'本单不单列进销项，按本例填 0。');
+ required('摘要',d.summary,s.summary);required('经办人',d.clerk,s.clerk);
+ notes.push('单据金额 '+fmt(t.base)+' 元，税额 '+fmt(t.tax)+' 元，合计 '+fmt(t.gross)+' 元。')
+ }else if(type==='inv'){
+ const d=state.billDraft?.[i]||{},base=ticketBase(i),vat=ticketTax(i),q=+t.data.q;
+ check('购销对方',d.party,t.data.party,sales.includes(i)?'本企业是销售方，选择购货方。':'本企业是购买方，选择销售方。');
+ check('发票种类',d.type,ordinary.includes(i)?'普通发票':'专用发票','根据票面种类填列。');
+ check('项目',d.item,t.data.item,'核对商品、服务名称。');amount('数量',d.qty,q,'红字练习按正数输入，票面统一显示负数。');
+ amount('折扣前未税单价',d.unit,r((base+discount(i))/q),'（净额 ＋ 折扣）÷ 数量。');
+ check('税率',d.rate,faceRate(i)+'%','按发票票面税率或征收率。');
+ if(discount(i))amount('折扣',d.discount,discount(i),'原未税价款乘折扣比例，折扣在同票单列。');
+ amount('未税净额',d.net,base,'商品金额减折扣额。含税价款需先价税分离。');amount('票面税额',d.vat,vat,fmt(base)+' × '+faceRate(i)+'%，精确至分。');amount('价税合计',d.gross,t.gross,'不含税净额加税额。');
+ if(isRed(i))check('原发票',d.origin,invNo(blueRef[i]),'红票必须关联对应原蓝字发票。')
+ }else if(type==='bank'){
+ const d=state.bankOrders?.[i]||state.bankDraft?.[i]||{};
+ check('收款单位',d.party,t.data.party,'按付款依据及原始回单核对收款人。');amount('付款金额',d.amount,-t.cash,'按本次实际支付的含税金额或应付余额。');required('用途',d.memo,t.data.summary);
+ notes.push('银行余额由 '+fmt(t.balance-t.cash)+' 元减至 '+fmt(t.balance)+' 元。核对练习不会重复扣款。')
+ }else if(type==='trip'){
+ tripFields.forEach(([k,n,v],j)=>amount(n,state.trip[k],v,tripSteps[j]));notes.push('员工取得全额报销款。差旅费和进项税分别借记，银行存款按实付金额贷记。')
+ }else if(type==='tax'||type==='stock'){
+ if(type==='stock'&&!i){
+ for(const [j,z] of stockData.entries())['结存量','平均单价','销售成本','期末金额'].forEach((n,k)=>amount(z[0]+' · '+n,state.work['sku'+j+'_'+k],z[7+k],[z[2]+' ＋ '+z[3]+' － '+z[4]+' － '+z[5]+' ＋ '+z[6]+'。',j===0?workSteps[1]:j===1?'两批折后及原价采购成本合计 60,000 元，除以 60 台。':'采购退回 10 箱后，19,000 元除以 190 箱。',(z[5]-z[6])+' × '+fmt(z[8])+'。',z[7]+' × '+fmt(z[8])+'。'][k]))
+ }else (type==='tax'?taxLabels:workLabels).forEach((label,j)=>{const k=j+(type==='tax'?10:0);amount(label,state.work[k],workKey[k],workSteps[k])});
+ notes.push(type==='tax'?'按销项、进项、转出、应纳税额、附加和所得税的顺序讲解。月初支付的上月税费只冲销负债。':'先区分商品和费用，再计算加权平均单价。销售退回影响净销量，采购退回影响采购成本。')
+ }else if(type==='form'){
+ forms[i].forEach(([line,label,k])=>amount((line?'第 '+line+' 栏　':'')+label,state.forms[k],formKey[k],formSteps[k]));
+ notes.push(['按发票种类区分净销售额，红字冲减对应种类。','专票金额与客票分开，进项合计包含可抵扣客票。','先核对两张附表，再核对主表抵扣、应纳和留抵。','按本期实际缴纳的增值税计算三项附加。','4 至 6 月合并申报，前两个月税额已计提但尚未缴纳。','国债利息按累计金额扣除，预缴所得税要扣除一季度已预缴额。'][i])
+ }else if(type==='wage'){
+ for(const [j,x] of staff.entries()){
+ const why={base:'按参保档案基数，月工资与缴费基数可能不同。',unit:fmt(x.base)+' × 25.5%，五险按险种分别取分后合计。',person:fmt(x.base)+' × 10.5%，本例为养老、医疗、失业三项个人缴费。',income:fmt(x.pay)+' ＋ 茶具福利 452 元。',extra:'按职工档案本月专项附加扣除额，前五月累计额另列。',taxable:'（'+fmt(x.pay)+' － '+fmt(x.person)+' － '+fmt(x.extra)+' － 5,000）× 6 ＋ 452，最低为 0。',pit:fmt(x.taxable)+(x.taxable>36000?' × 10% － 2,520':' × 3%')+' － 前期已扣 '+fmt(x.prev)+'，累计税额先取分。'};
+ payrollKeys[i].forEach((k,l)=>amount(x.name+' · '+payrollTitles[i][l],state.wage['f'+i+'_'+j+'_'+k],x[k],why[k]))
+ }
+ notes.push(i===3?'五人本月应扣个税合计 622.05 元。实物福利已发放，纳入计税收入但不重复支付。':'单位部分 9,945 元，个人部分 4,095 元，合计 14,040 元。本例采用课堂费率。')
+ }else{
+ const at=type==='v'?i:N+i,model=type==='v'?fromBill(i,original(i)):voucher(at,closeKeys[i],stockLabels[i]),v=state.v[at];
+ if(type==='end')notes.push(closeSteps[i]);
+ const active=(v?.rows||[]).filter(x=>x.code||x.summary||x.d||x.c);
+ const keyed=x=>[+x.code,x.aux||'',num(x.d)>0?'d':'c'].join('|');
+ const desc=x=>(num(x.d)>0?'借　':'贷　')+x.code+' '+(accounts[x.code]||'待选科目')+(x.aux?' / '+x.aux:'');
+ const expected=model.rows.filter(x=>x.code),actual=new Map();
+ for(const x of active){const key=keyed(x);actual.set(key,r((actual.get(key)||0)+num(x.d)+num(x.c)))}
+ const valid=active.length>=2&&active.every(x=>x.code&&x.summary?.trim()&&(!!x.d!==!!x.c)&&good(x.d||x.c)&&num(x.d||x.c)>0&&(!auxNames[x.code]||at===closeLast||x.aux));
+ check('凭证日期',v?.date,model.date,'日常业务按发生日期，期末结转按月末日期。');
+ const grouped=new Map();
+ for(const x of expected){const k=keyed(x);grouped.set(k,{x,amount:r((grouped.get(k)?.amount||0)+num(x.d)+num(x.c))})}
+ for(const [k,{x,amount:n}] of grouped){
+ const val=actual.get(k);amount(desc(x),val??0,n,(val===undefined?'未找到相同科目、方向及项目的分录。':'')+(type==='v'?actionsByDay[i][2]:closeSteps[i]));
+ if(val===undefined)rows.at(-1).value='无此分录';actual.delete(k)
+ }
+ for(const [key,n] of actual){const x=active.find(x=>keyed(x)===key);amount(desc(x),n,0,'本笔多出的科目、项目或方向，核对对应的借贷方。')}
+ if(!valid)rows.push({label:'完整分录（至少两行，含摘要、科目、辅助项目及单边金额）',entered:false,ok:false,value:'未填完整',answer:'',why:''});
+ notes.push('以科目、借贷方向和项目归并后核对，行序可调。标准借贷合计各 '+fmt(sums(model)[0])+' 元。')
+ }
+ const complete=rows.every(x=>x.entered),hits=rows.filter(x=>x.ok).length;
+ return {rows,notes,complete,hits,ratio:complete?hits/rows.length:0,stamp:JSON.stringify(rows.map(x=>[x.label,x.value,x.ok]))}
+}
+
+kinds.push('成绩与讲评');
+let markGroup='doc',markFilter='all';
+const points=x=>Number(x).toFixed(2);
+function lessonKeys(){
+ if(page===19||page===0&&screen==='doc'&&doc===45)return ['trip_45'];
+ if(page===0&&screen==='doc')return ['doc_'+doc];
+ if(page===1&&current<=closeLast)return [current<N?'v_'+current:'end_'+(current-N)];
+ if(page===12)return ['inv_'+invFocus];
+ if(page===16)return ['bank_'+priorFocus];
+ if(page===10&&bankMode==='pay')return ['bank_'+payment];
+ if(page===10&&bankMode==='receipt'&&cashMap[bankSelection]<0)return ['bank_'+bankSelection];
+ if(page===5)return ['stock_0','stock_1'];
+ if(page===6)return ['tax_0'];
+ if(page===8)return ['form_'+sub];
+ if(page===14||page===15)return ['wage_'+(page-11)];
+ return []
+}
+function scoreLine(){
+ const keys=lessonKeys();
+ if(!keys.length)return '';
+ return '<div class="gradeBar noPrint"><div><b>'+markMap[keys[0]].group+'</b>　'+(mode==='demo'?'教师讲评 · 不计分':'填完可核对，保留首次成绩')+'</div><div class="actions">'+keys.map(key=>b('grade:'+key,(keys.length>1?(key==='stock_0'?'收发存':'月末底稿')+' · ':'')+(mode==='demo'?'查看答案与解析':'评分与答案解析'),'line')).join('')+link('p:20','查看总评')+'</div></div>'
+}
+function reviewRecord(key){
+ const m=markMap[key],result=compareLesson(m);
+ if(!result.complete||mode!=='practice')return result;
+ const book=state.scores??={},old=book[key];
+ if(!old||old.stamp!==result.stamp){
+ const first=old?.first??result.ratio;
+ book[key]={first,latest:result.ratio,stamp:result.stamp,attempts:(old?.attempts||0)+1,firstAnswers:old?.firstAnswers??result.rows.map(x=>[x.label,x.value,x.ok]),time:new Date().toLocaleString('zh-CN')};save()
+ }
+ return result
+}
+function markStatus(m){
+ const saved=state.scores?.[m.key];
+ if(!saved)return {name:'未评分',first:0,latest:0,stale:false,finished:false};
+ const now=compareLesson(m),stale=!now.complete||now.stamp!==saved.stamp;
+ return {name:stale?'待重评':saved.latest===1?'已核对':'需订正',first:saved.first*m.max,latest:stale?0:saved.latest*m.max,stale,finished:!stale,saved}
+}
+function scoreStats(){
+ const by={},rows=marks.map(m=>({...m,...markStatus(m)}));
+ for(const [id,[label,max]] of Object.entries(tasks)){
+ const part=rows.filter(x=>x.type===id);
+ by[id]={label,max,part,first:part.reduce((n,x)=>n+x.first,0),latest:part.reduce((n,x)=>n+x.latest,0),count:part.filter(x=>x.finished).length}
+ }
+ return {rows,by,first:rows.reduce((n,x)=>n+x.first,0),latest:rows.reduce((n,x)=>n+x.latest,0),count:rows.filter(x=>x.finished).length}
+}
+function compareTable(m,result,lecture=false,first=false){
+ const {notes}=result;
+ let lines=result.rows.filter(x=>x.answer!=='');
+ if(first){
+ const a=state.scores[m.key].firstAnswers;
+ const listed=new Map(lines.map(x=>[x.label,x]));
+ lines=a.map(([label,value,ok])=>({...listed.get(label),label,value,ok,answer:listed.get(label)?.answer??'0.00',why:listed.get(label)?.why||'本笔无需此项，检查是否选错科目或借贷方向。'}))
+ }
+ if(lecture)lines=lines.filter(x=>x.why.indexOf('本笔多出')!==0);
+ const rows=lines.map(x=>'<tr class="'+(lecture||x.ok?'':'miss')+'"><td>'+esc(x.label)+'</td>'+(lecture?'':'<td>'+esc(x.value)+'</td>')+'<td><b>'+esc(x.answer)+'</b></td>'+(lecture?'':'<td>'+tag(x.ok?'相符':'核对',x.ok)+'</td>')+'<td>'+esc(lecture?x.why.replace('未找到相同科目、方向及项目的分录。',''):x.why)+'</td></tr>').join('');
+ return '<div class="keyTable">'+table(lecture?['核对项目','参考答案','计算与依据']:['核对项目',first?'首次填写':'我的填写','参考答案','结果','计算与依据'],rows,'compact')+'</div><div class="lessonNote"><strong>课堂讲解</strong>'+notes.map(s=>'<p>'+esc(s)+'</p>').join('')+'</div>'
+}
+function openGrade(key,first=false){
+ const m=markMap[key],lecture=mode==='demo';
+ if(!m)return;
+ const result=lecture||first?compareLesson(m):reviewRecord(key);
+ if(!lecture&&!first&&!result.complete){
+ const missing=result.rows.filter(x=>!x.entered).map(x=>x.label);
+ return show('本节尚未填完',hint('还有 '+missing.length+' 项待填写。补齐后再核对，本次不记分。',true)+'<p>'+esc(missing.slice(0,12).join('、'))+(missing.length>12?' 等':'')+'</p><div class="actions">'+b('close','关闭')+primary('practice:'+key,'继续填写')+'</div>')
+ }
+ if(page===20&&!lecture&&!first)paint();
+ const saved=state.scores?.[key];
+ const score=lecture?'教学演示　·　不计分':(first?'首次核对':'本次核对')+'　'+points((first?saved.first:result.ratio)*m.max)+' / '+points(m.max)+' 分';
+ const detail=lecture?'':first?'首次记录已保留':'相符 '+result.hits+' / '+result.rows.length+' 项　首次 '+points(saved.first*m.max)+' 分　共 '+saved.attempts+' 次有效核对';
+ const idx=marks.indexOf(m),next=marks[idx+1];
+ show(lecture?'参考答案与课堂讲解':'评分与答案解析','<div class="lessonTitle"><h3>'+esc(m.title)+'</h3><strong>'+score+'</strong><p>'+detail+'</p></div>'+compareTable(m,result,lecture,first)+
+ '<div class="actions gradeFoot">'+b('close','关闭')+(!lecture&&saved?.attempts>1?b((first?'grade:':'initial:')+key,first?'本次对照':'首次答案'):'')+b('practice:'+key,lecture?'打开表单':'返回填制')+b('scores:'+m.type,'本节成绩')+(['v','doc','bank','trip','inv'].includes(m.type)?b('bundle:'+m.i,'本笔讲评'):'')+(lecture&&next?b('grade:'+next.key,'下一项讲解','line'):'')+'</div>')
+}
+function markQuiet(key){
+ if(mode==='practice'&&markMap[key])return reviewRecord(key)
+}
+function markAfterSave(keys){
+ if(mode!=='practice')return;
+ const done=keys.filter(k=>markMap[k]&&markQuiet(k)?.complete);
+ if(done.length)openGrade(done.at(-1))
+}
+function scorePage(){
+ const {rows,by,first,latest,count}=scoreStats(),lecture=mode==='demo';
+ const picked=by[markGroup],rowsToShow=picked.part.filter(x=>lecture||markFilter==='all'||(markFilter==='needs'?x.name==='需订正'||x.stale:!x.finished));
+ const summary=Object.entries(by).map(([k,x])=>'<tr class="'+(k===markGroup?'picked':'')+'"><td>'+link('scores:'+k,x.label)+'</td><td>'+x.max+' 分</td><td>'+(lecture?x.part.length:x.count+' / '+x.part.length)+'</td>'+(lecture?'':'<td>'+points(x.first)+'</td><td>'+points(x.latest)+'</td>')+'<td>'+link('scores:'+k,lecture?'选择讲题':'查看明细')+'</td></tr>').join('');
+ const section=rowsToShow.map(x=>'<tr><td>'+esc(x.title)+'</td><td>'+points(x.max)+'</td>'+(lecture?'':'<td>'+tag(x.name,x.name==='已核对')+'</td><td>'+(x.saved?points(x.first):'—')+'</td><td>'+(x.finished?points(x.latest):'—')+'</td>')+'<td>'+link('practice:'+x.key,'打开填制')+link('grade:'+x.key,lecture?'答案与讲解':x.finished?'查看解析':'核对评分')+'</td></tr>').join('');
+ return head(lecture?'课堂讲评 · 教师演示':'成绩与讲评',b('books','切换账套')+(lecture?'':b('scoreCSV','导出成绩单','line',12))+print)+
+ (lecture?hint('月末演示账可直接显示全部参考答案，不计入学生成绩。请选择下方模块查看每一笔业务的讲解。'):wrap('<div class="gradeMetrics"><div>订正后总分<strong>'+points(latest)+' <small>/ 100</small></strong></div><div>首次总分<strong>'+points(first)+'</strong></div><div>已核对<strong>'+count+' <small>/ '+rows.length+' 项</small></strong></div><div>需订正或重评<strong>'+rows.filter(x=>x.name==='需订正'||x.stale).length+'</strong></div></div><div class="bar">'+field('课堂编号或化名','learner',state.learner||'',false,'maxlength="32" placeholder="选填，不填真实证件号"')+'<span>本机练习记录 · 不自动上传</span></div>'))+
+ wrap('<div class="panelTitle">分项汇总　<small>点击模块名称查看逐项结果</small></div>'+table(lecture?['实训模块','分值','项目数','操作']:['实训模块','分值','完成数','首次得分','订正后','操作'],summary,'compact')+
+ hint('满分 100 分。每个模块内各项等分，每项按相符栏数占比计分。空白不作零值，未评分或修改后待重评的项目暂不计入订正后总分，首次分保留。总分先累加再保留两位小数。自动带入数据也参与核对，适合课堂练习。'))+
+ wrap('<div class="bar" id="markList"><strong>'+picked.label+' · 逐项讲评</strong><select id="markGroup" aria-label="讲评模块">'+Object.entries(tasks).map(([k,x])=>opt(k,x[0],markGroup)).join('')+'</select>'+(lecture?'':'<select id="markFilter" aria-label="成绩筛选">'+options({all:'全部',needs:'需订正或重评',open:'尚未完成'},markFilter)+'</select>')+'</div>'+table(lecture?['实训项目','分值','操作']:['实训项目','分值','状态','首次','订正后','操作'],section,'compact')+(rowsToShow.length?'':empty('该分类暂无项目')))
+}
+function scoreCSV(){
+ const {rows,first,latest}=scoreStats();
+ const data=[['澄川商贸 · 课堂练习','编号或化名',state.learner||'未填写','2026年6月'],['模块','实训项目','分值','首次得分','订正后得分','状态','有效核对次数','最后核对时间'],...rows.map(x=>[x.group,x.title,points(x.max),x.saved?points(x.first):'',x.finished?points(x.latest):'',x.name,x.saved?.attempts||0,x.saved?.time||'']),['合计','','100',points(first),points(latest)]];
+ const csv=data.map(row=>row.map(x=>'"'+String(x).replace(/^[\s]*[=+@-]/,v=>"'"+v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='澄川商贸-课堂成绩单.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+function openTask(key){
+ const {type,i}=markMap[key];
+ if(type==='doc'){doc=i;go(0,'doc')}
+ if(type==='v'||type==='end')openVoucher(type==='v'?i:N+i);
+ if(type==='stock'||type==='tax')go(type==='tax'?6:5);
+ if(type==='form'){sub=i;go(8)}
+ if(type==='wage')go(i+11);
+ if(type==='trip')go(19);
+ if(type==='bank'){bankMode='pay';payment=i;go(10)}
+ if(type==='inv'){invFilter='all';invFocus=i;go(12);if(!state.invoice?.[i]&&mode==='practice')invoiceEntry(i)}
+}
+function lessonBundle(i){
+ const list=['inv','bank',i===45?'trip':'doc','v'].map(type=>markMap[type+'_'+i]).filter(Boolean);
+ if([26,28].includes(i))list.push(markMap.wage_3);
+ if([27,29].includes(i))list.push(markMap.wage_4);
+ const lecture=mode==='demo';
+ const rows=list.map(m=>{
+ const x=markStatus(m);
+ return '<tr><td>'+m.group+'</td><td>'+points(m.max)+'</td><td>'+(lecture?'教师演示':x.finished?points(x.latest)+' 分':x.name)+'</td><td>'+link('practice:'+m.key,'打开填制')+link('grade:'+m.key,lecture?'参考答案与解析':'核对与解析')+'</td></tr>'
+ }).join('');
+ show('本笔讲评　'+no(i),'<h3>'+esc(slips[i][1])+'</h3><p>'+esc(slips[i][4])+'</p>'+table(['环节','满分','成绩','操作'],rows,'compact')+(lecture?'<div class="lessonNote"><strong>讲解顺序</strong>'+actionsByDay[i].slice(1).map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>':hint('完成一个环节后可单独评分。分值已经计入对应模块，不重复加分。'))+'<div class="actions">'+b('close','关闭')+b('scores:v','凭证总评')+'</div>')
+}
+
+let opened=[11,20,16,12,13,10,1,8],pending=null,screen='main';
+function paint(){
+ remember();
+ $('mode').innerHTML=ic(5)+(mode==='demo'?'月末演示账':'学生实操账')+' ▾';
+ document.querySelector('nav').innerHTML='<div class="month">'+ic(10)+'2026 年 06 期</div>'+[11,20,16,12,0,10,13,19,1,2,17,18,3,4,5,6,7,8,14,15,9].map(i=>({11:'<small>日常业务</small>',17:'<small>账簿查询</small>',5:'<small>期末处理</small>',8:'<small>电子税务局</small>'}[i]||'')+b('p:'+i,kinds[i],page===i?'active':'',({10:8,11:4,12:0,13:9,14:8,15:8,16:7,17:3,18:4,19:0,20:9}[i]??i))).join('')+'<small>账套</small>'+b('profile','企业资料','',5)+b('export','导出账簿','',12);
+ if(!opened.includes(page))opened.push(page);
+ $('tabs').innerHTML=opened.map(i=>b('p:'+i,kinds[i],page===i?'active':'')).join('');
+ ws.innerHTML=[screen==='doc'?docPage:docList,journal,vouchers,ledger,detailPage,()=>workPage(false),()=>workPage(true),closing,taxPage,historyPage,bankPage,flowPage,invoicePage,payPage,()=>wagePage(3),()=>wagePage(4),priorPage,openPage,projectPage,tripPage,scorePage][page]();
+ const top=ws.querySelector('.head');if(top)top.insertAdjacentHTML('afterend',scoreLine());
+ if(page===1)totals();if(page===6&&frozen())ws.insertAdjacentHTML('afterbegin',hint('已受理税种对应的计算栏已锁定。其余税种仍可填报。'));
+ if(frozen()&&[0,1,5,7,19].includes(page)){
+  ws.querySelectorAll('[data-path]').forEach(x=>x.disabled=true);
+  ws.insertAdjacentHTML('afterbegin',hint('本账套已有申报回执，账簿与计算底稿已锁定。需要调整时，请先在申报记录中作废有效回执。',true))
+ }
+ save()
+}
+function go(p,s='main'){page=p;screen=s;paint();window.scrollTo(0,0)}
+function ask(title,body,action,cb){pending=cb;show(title,'<p>'+body+'</p><div class="actions">'+b('close','取消')+primary('ok',action)+'</div>')}
+function openVoucher(i){current=i;go(1)}
+function replaceVoucher(i,v){
+ if(state.v[i]?.posted||frozen())return say('凭证已锁定，请先取消过账或作废申报');
+ const replace=()=>{state.v[i]=v;openVoucher(i);say('已生成凭证草稿，请核对借贷金额')};
+ if(state.v[i]?.rows.some(x=>x.code||x.summary||x.d||x.c))ask('替换凭证','该业务已有凭证，确认用当前数据替换原分录？','替换',replace);else replace()
+}
+function checkDoc(i){
+ const d=state.docs[i];
+ if(!d||!/^2026-06-(0[1-9]|[12]\d|30)$/.test(d.date)||![d.party,d.item,d.summary,d.clerk].every(x=>x.trim()))return '请检查日期、往来单位、项目、摘要及经办人';
+ if(![d.q,d.p,d.rate].every(good)||!num(d.q)||!num(d.p)||num(d.rate)>100||amounts(i,d).gross>=1e9)return '请检查数量、单价和税率，数字最多保留两位小数';
+ if([18,28,29,33].includes(i)&&amounts(i,d).gross!==tx[i].gross)return '涉及多项结算，请按原始资料核对金额';
+ if(num(d.rate)!==spec[i][4])return '本单税率与业务资料不一致，请核对';
+ return ''
+}
+function postRecord(i,post,override=false){
+ const v=state.v[i];if(v.posted)return;
+ const scoreKey=i<N?'v_'+i:'end_'+(i-N);const rated=markQuiet(scoreKey);
+ const err=chk(v);if(err){if(rated?.complete)return openGrade(scoreKey);return say(err)}
+ if(i!==closeLast&&v.rows.some(x=>auxNames[x.code]&&!auxNames[x.code].includes(x.aux)))return say('请为客户、供应商或费用选择辅助项目');
+ if(post&&[1122,2202].some(k=>v.rows.some(x=>+x.code===k&&slips[i]&&auxNames[k].includes(slips[i][3])&&x.aux!==slips[i][3])))return say('往来项目与原始业务的客户或供应商不符');
+ if(post&&state.v[closeLast]?.posted)return say('请先取消过账期末损益结转凭证');
+ if(post&&state.docs[i]?.saved){
+ const expected=fromBill(i,state.docs[i]);
+ if(expected.date!==v.date||sums(expected)[0]!==sums(v)[0])return say('日期或借贷合计与已填业务单不一致，请重新核对')
+ }
+ const finish=()=>{v.saved=true;v.posted=post;paint();if(!post&&rated?.complete)return openGrade(scoreKey);say(post?'已过账，科目余额表和明细账已更新':'凭证已保存')};
+ if(!override&&post&&rated?.complete&&rated.ratio<1)return show('凭证复核提示','<p>本张分录与课堂参考有差异，请核对后再过账。</p><div class="actions">'+b('close','返回编辑')+b('grade:'+scoreKey,'查看解析','line')+primary('overridePost:'+i,'继续审核')+'</div>');
+ if(post)ask('审核并过账',vn(i)+'　借贷合计各 '+fmt(sums(v)[0])+' 元。过账后将登记相关科目明细账。','确认过账',finish);else finish()
+}
+function exportBooks(){
+ const rows=[['江苏澄川商贸有限公司','2026 年 6 月',mode==='demo'?'演示账':'实操账'],['日期','凭证号','摘要','科目','项目','借方','贷方','制单人']];
+ for(const [i,v] of posted())for(const x of v.rows)if(x.code)rows.push([v.date,vn(+i),x.summary,x.code+' '+accounts[x.code],x.aux||'',x.d,x.c,v.maker]);
+ rows.push([],['科目','期初（借正贷负）','本期借方','本期贷方','期末（借正贷负）']);
+ for(const [k,a] of Object.entries(books()))rows.push([k+' '+accounts[k],a.begin,a.d,a.c,a.end]);
+ rows.push([],['项目核算','项目名称','期初','借方','贷方','期末']);for(const k of Object.keys(auxNames))auxNames[k].forEach((n,j)=>{const x=auxDetail(k,j);rows.push([accounts[k],n,x.begin,x.d,x.c,x.end])});
+ rows.push([],['工作底稿','核算金额']);[...workLabels,...taxLabels].forEach((n,i)=>rows.push([n,state.work[i]||'']));
+ rows.push([],['回执编号','申报时间','税费种','申报税额','状态']);
+ state.receipts.forEach((x,j)=>rows.push(['SIM-06-'+pad(j+1),x.time,taxNames[x.kind],x.pay,x.void?'作废':'受理']));
+ const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='澄川商贸-202606-'+(mode==='demo'?'演示账':'学生实操账')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+function help(){
+ show('操作手册','<h3>评分与课堂讲解</h3><p>填完后点击“评分与答案解析”。首次完整核对记首评分，订正后重新核对会更新当前成绩。单据和凭证保存、底稿和报表暂存等操作会核对已填完的项目。系统按分录的科目、方向、金额和辅助项目核对，行顺序可以调整。保存草稿和完成过账是不同操作，评分不会自动提交凭证或申报表。</p><p>“成绩与讲评”可按模块查看、筛选、打印或导出本机成绩。未填的项目不显示答案，填零的栏次要写 0。演示账点击“查看答案与解析”直接讲解。重置账套会同时清除该账套成绩。</p><h3>实操账与演示账</h3><p>点击右上角选择账套。学生实操账从期初余额开始。月末演示账预置 50 笔日常凭证和 1 笔成本结转，适合直接练习核税和申报。两套账独立保存在当前浏览器。</p><h3>业务流程与石金银行</h3><p>点击明细表的业务摘要直达对应操作，点日期查看说明。左上方可返回上一页。期初明细可核对二级余额，项目核算查询往来与费用。差旅报销可切换五份附件，填写金额、天数和补助，复核后生成凭证。</p><p>先进入上月税费，按 5 月已申报记录办理模拟缴款，再逐笔填单、记账。发票管理可查蓝字、红字、折扣及对应销购方。工资与档案提供五人名册、工资表及工资条。个税扣缴与社保费申报可分别带入基础数据，计算后提交。两项申报只锁定各自表单。</p><p>从业务流程选择日期或业务摘要，查看经办资料、商品数量、单价和价税明细。遇到付款，先点转账制单，选择收款单位并填写金额和用途，复核后查看盖章回单。收款直接查看回单。月内交易已列在模拟对账单里，转账练习只关联原流水。</p><p>在石金银行的银企对账中核对过账日期、银行存款借贷方向和收付款金额。点凭证号检查差异，月末核实银行和账面余额。业务流程末尾可展开月末汇总。所有回单、印章和账号仅供教学。</p><h3>单据与凭证</h3><p>在业务单据中点“填单”，对照模拟原单录入。保存后可生成分录，也可以直接在凭证页手工记账。凭证号 001 至 050 对应日常业务，051 至 055 用于期末结转，新增独立凭证从 056 开始。</p><p>金额按元填写，最多两位小数。凭证须借贷平衡，审核过账后才会记入科目余额表和明细账。凭证管理中可以取消过账并更正。已完成结转的，请先撤销相关结转，再更正上游账务并重新计算。</p><h3>月末核算</h3><p>存货核算采用全月一次加权平均法。先计算成本，在期末结转生成成本凭证并过账。税费计算底稿手工填写，按实际需要生成计提和转出凭证，再结转损益。</p><h3>申报与更正</h3><p>申报中心可自由切换表单。增值税销售、进项、主表与附加合并申报，印花税、企业所得税单独申报。表间校验会定位差异。提交后在申报记录查看或打印模拟回执。要更正申报，请先作废对应回执。</p><p>系统仅供教学。没有真实申报或扣款功能。请勿输入真实个人资料或账号。离开公用电脑前，导出账簿并在切换账套窗口清空本次练习。</p>')
+}
+function bookSwitch(){show('切换账套','<p>江苏澄川商贸有限公司　·　会计期间 2026 年 6 月</p><div class="row">'+b('choose:practice','学生实操账',mode==='practice'?'blue':'')+'从期初账开始，独立保存操作记录。</div><div class="row">'+b('choose:demo','月末演示账',mode==='demo'?'blue':'')+'已登记日常业务并结转销售成本。</div><p>当前账套　'+(mode==='demo'?'月末演示账':'学生实操账')+'　'+posted().length+' 张已过账凭证</p><div class="actions">'+b('export','导出账簿')+b('clear','重置当前账套','danger')+'</div>')}
+function manual(){
+ if(frozen())return say('申报后账簿已锁定');
+ const i=Math.max(closeLast,...Object.keys(state.v).map(Number))+1;openVoucher(i)
+}
+function sync(t){
+ if(!t.dataset.path||t.disabled)return;
+ const path=t.dataset.path.split('.');let x=state;
+ for(const p of path.slice(0,-1))x=x[p];x[path.at(-1)]=t.value;
+ t.classList.remove('badinput');
+ if(path[0]==='v'){
+ state.v[current].saved=false;
+ if(path[2]==='rows'&&['d','c'].includes(path[4])){$('g'+path[3]+path[4]).innerHTML=grid(num(t.value));totals()}
+ const tagEl=ws.querySelector('h1 .tag');if(tagEl){tagEl.className='tag';tagEl.textContent='草稿'}
+ }
+ if(path[0]==='trip'&&state.docs[45])state.docs[45].saved=false;
+ if(path[0]==='docs'){state.docs[doc].saved=false;$('docAmounts').innerHTML=amountTable(doc,state.docs[doc]);const tagEl=ws.querySelector('h1 .tag');if(tagEl){tagEl.className='tag';tagEl.textContent='草稿'}}
+ save()
+}
+document.addEventListener('input',e=>sync(e.target));
+document.addEventListener('change',e=>{
+ const t=e.target;if(t.dataset.path){sync(t);if(t.dataset.path.endsWith('.code')){const row=state.v[current].rows[+t.dataset.path.split('.')[3]];row.aux=projectFor(current,row.code);paint();return}if(t.classList.contains('num')||t.closest('.edit,.amount'))t.classList.toggle('badinput',!!t.value&&!good(t.value));return}
+ switch(t.id){
+ case 'markGroup':case 'markFilter':if(t.id==='markGroup')markGroup=t.value;else markFilter=t.value;paint();$('markList').scrollIntoView({block:'center'});break;
+ case 'auxCode':auxCode=+t.value;auxPos=-1;paint();break;
+ case 'invFilter':invFilter=t.value;invFocus=invFilter==='red'?6:invFilter==='sale'?4:2;paint();break;
+ case 'invPick':invFocus=+t.value;paint();break;
+ case 'empPick':empFocus=+t.value;paint();break;
+ case 'bankFilter':bankFilter=t.value;paint();break;
+ case 'receiptPick':bankSelection=+t.value;paint();break;
+ case 'payPick':payment=+t.value;paint();break;
+ case 'flowPick':flowIndex=+t.value;paint();break;
+ case 'vPick':openVoucher(+t.value);break;
+ case 'docsPick':doc=+t.value;go(0,'doc');break;
+ case 'detail':detail=+t.value;paint();break;
+ case 'status':status=t.value;paint();break;
+ case 'filter':filter=t.value;paint();break
+ }
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&e.target.matches('input[data-path]')&&!modal.open){
+ e.preventDefault();const arr=[...ws.querySelectorAll('[data-path]:not(:disabled)')];arr[arr.indexOf(e.target)+1]?.focus()
+ }
+});
+document.addEventListener('click',e=>{
+ const button=e.target.closest('[data-do]');if(!button)return;
+ const [cmd,arg,third]=button.dataset.do.split(':'),i=arg===undefined?current:+arg,v=state.v[current];
+ if(modal.open)modal.close();
+ if(frozen()&&['copydoc','generate','savedoc','new','savev','post','unpost','template','addrow','del','balance','make'].includes(cmd))return say('有生效的申报回执，请先在申报记录中作废');
+ switch(cmd){
+ case 'back':returnPage();break;
+ case 'bundle':lessonBundle(i);break;
+ case 'grade':openGrade(arg);break;
+ case 'initial':openGrade(arg,true);break;
+ case 'scoreCSV':scoreCSV();break;
+ case 'practice':openTask(arg);break;
+ case 'scores':markGroup=arg;markFilter='all';go(20);$('markList').scrollIntoView({block:'center'});break;
+ case 'route':routeBiz(i);break;
+ case 'aux':auxCode=i;auxPos=+third;go(18);break;
+ case 'ticket':ticketIndex=i;paint();break;
+ case 'tripSave':case 'tripPost':verifyTrip(cmd==='tripPost');break;
+ case 'ok':{const f=pending;pending=null;f?.();break}
+ case 'p':if(i===10){bankMode='statement';bankFilter='all'}go(i);break;
+ case 'checkstock':case 'sumstock':verifyStock(cmd==='sumstock');break;
+ case 'issue':issueInvoice(i);break;
+ case 'invoice':case 'invcheck':case 'salary':case 'person':case 'wageImport':case 'wageCheck':case 'wageSubmit':deskAction(cmd,i);break;
+ case 'flow':case 'transfer':case 'bank':case 'bill':case 'reviewpay':case 'handbook':bankCommand(cmd,i,arg);break;
+ case 'books':bookSwitch();break;
+ case 'choose':resetTrail();mode=arg;load();current=32;sub=2;doc=flowIndex=32;status=filter='';go(mode==='demo'?3:1);break;
+ case 'clear':ask('重置当前账套','当前账套的成绩、单据、凭证、底稿和回执将恢复到初始状态。此操作无法撤销，请先导出需要的记录。','确认重置',()=>{resetTrail();state=fresh(mode==='demo');current=doc=flowIndex=32;sub=2;status=filter='';go(1)});break;
+ case 'help':help();break;
+ case 'profile':profile();break;
+ case 'print':window.print();break;
+ case 'export':exportBooks();break;
+ case 'src':show('原始凭证　'+no(i),source(i)+'<div class="actions">'+b('flow:'+i,'业务说明')+(cashMap[i]&&!settle.includes(i)?b('bill:'+i,'银行回单'):'')+b('doc:'+i,'填制业务单','line')+b('v:'+i,'关联凭证')+'</div>');break;
+ case 'srcs':show('原始单据簿',order.map(j=>source(j)).join(''));break;
+ case 'doc':if(i===45){go(19);break}doc=i;go(0,'doc');break;
+ case 'copydoc':state.docs[doc]={...original(doc),saved:false};paint();say('原单数据已带入，请核对后保存');break;
+ case 'generate':case 'savedoc':{
+ const j=arg===undefined?doc:i,err=checkDoc(j),rated=markQuiet('doc_'+j);if(err){if(rated?.complete)return openGrade('doc_'+j);return say(err)}
+ state.docs[j].saved=true;save();
+ if(cmd==='generate')replaceVoucher(j,fromBill(j,state.docs[j]));
+ else{paint();say('单据已保存，更改后请重新生成凭证');if(rated?.complete)openGrade('doc_'+j)}break}
+ case 'v':openVoucher(i);break;
+ case 'new':manual();break;
+ case 'prev':case 'next':{
+ const all=[...new Set([...slips.keys(),...Object.keys(state.v).map(Number)])].sort((a,b)=>rank(a)-rank(b));
+ const j=all[all.indexOf(current)+(cmd==='prev'?-1:1)];if(j==null)return say(cmd==='prev'?'已是第一张凭证':'已是最后一张凭证');openVoucher(j);break}
+ case 'template':{const t=fromBill(current,original(current));for(const x of t.rows){x.d='';x.c=''}replaceVoucher(current,t);break}
+ case 'addrow':v.rows.push(blankRow());v.saved=false;paint();break;
+ case 'del':v.rows.splice(i,1);while(v.rows.length<5)v.rows.push(blankRow());v.saved=false;paint();break;
+ case 'balance':{
+ const [d,c]=sums(v);if(d===c)return say('借贷金额已平衡');
+ let row=v.rows.find(x=>!x.d&&!x.c&&(x.code||x.summary))||v.rows.find(x=>!x.d&&!x.c);
+ if(!row){row=blankRow();v.rows.push(row)}
+ row[d>c?'c':'d']=String(r(Math.abs(d-c)));v.saved=false;paint();break}
+ case 'savev':postRecord(current,false);break;
+ case 'post':postRecord(i,true);break;
+ case 'overridePost':postRecord(i,true,true);break;
+ case 'unpost':{
+ if(i!==closeLast&&state.v[closeLast]?.posted)return say('请先取消过账损益结转凭证');
+ ask('取消过账',vn(i)+' 将从账簿撤回，保留原凭证供修改。请同步检查相关结转和申报数据。','确认取消过账',()=>{state.v[i].posted=false;paint();say('已撤回该笔账务')});break}
+ case 'detail':detail=i;go(4);break;
+ case 'savework':case 'saveform':{
+ const bad=[...ws.querySelectorAll('.edit input')].find(t=>t.value&&!good(t.value));
+ if(bad){bad.classList.add('badinput');bad.focus();return say('请核对金额格式')}
+ save();say(cmd==='savework'?'工作底稿已保存':'申报表已暂存');markAfterSave(lessonKeys());break}
+ case 'make':make(i);break;
+ case 'tab':sub=i;go(8);break;
+ case 'workpeek':show('税费计算底稿',table(['项目','手工核算数'],taxLabels.map((n,j)=>'<tr><td>'+n+'</td><td class="num">'+(good(state.work[j+10])?fmt(state.work[j+10]):'—')+'</td></tr>').join(''),'compact')+'<div class="actions">'+b('p:6','查看底稿')+'</div>');break;
+ case 'pull':{
+ const f=state.forms;
+ if(![...forms[0],...forms[1]].every(x=>good(f[x[2]])))return say('请先完整填写销售明细和进项明细');
+ const pull=()=>{const sale=String(r(num(f.special)+num(f.retail)));Object.assign(f,{sales:sale,goods:sale,output:String(r(num(f.specialTax)+num(f.retailTax))),deduct:f.input,transfer:f.welfare,prior:'0'});paint();say('已带入附表数据，请核算抵扣及应补税额')};
+ if(f.sales||f.output||f.deduct)ask('从附表取数','将更新主表的销售额、销项、进项、留抵及转出栏。','确认取数',pull);else pull();break}
+ case 'validate':case 'review':forms.forEach((_,j)=>{if(formKind(j)===formKind(sub))markQuiet('form_'+j)});validate(formKind(sub),cmd==='review');break;
+ case 'fix':{
+ if(i===6)go(6);else{sub=i;go(8)}
+ const t=ws.querySelector('[data-path="'+(i===6?'work':'forms')+'.'+third+'"]');if(t){t.classList.add('badinput');t.scrollIntoView({block:'center'});t.focus()}break}
+ case 'submit':{
+ if(receipt(i)||checkForm(i).errors.length)return;
+ state.receipts.push({kind:i,time:new Date().toLocaleString('zh-CN'),who:state.who,data:{...state.forms},pay:payable(i),void:false});go(9);receiptPage(state.receipts.length-1);break}
+ case 'viewreceipt':receiptPage(i);window.scrollTo(0,0);break;
+ case 'void':ask('作废模拟申报','原回执将保留作废标记，申报数据可重新修改。','确认作废',()=>{state.receipts[i].void=true;go(9)});break
+ }
+});
+paint();
+</script></body></html>
